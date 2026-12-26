@@ -375,6 +375,22 @@ export default function App() {
             <p className="hero-subtitle" data-reveal>
               {t.hero.subtitle}
             </p>
+            <div className="hero-actions" data-reveal>
+              <a
+                className="btn-primary"
+                href="#money-making"
+                onClick={() => selectFlow('inflow')}
+              >
+                {t.hero.primaryCta}
+              </a>
+              <a
+                className="btn-secondary"
+                href="#money-control"
+                onClick={() => selectFlow('outflow')}
+              >
+                {t.hero.secondaryCta}
+              </a>
+            </div>
 
             <div
               id="the-cycle"

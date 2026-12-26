@@ -14,8 +14,8 @@ export const LOCALES = {
       title: 'Money is a test of mind and heart',
       subtitle:
         'Money itself has no meaning. We give it meaning. Learn to keep the wheel turning Realizations, Money Making, and Money Control',
-      primaryCta: 'Begin reading',
-      secondaryCta: 'The three parts',
+      primaryCta: 'Make Money',
+      secondaryCta: 'Control Money',
       cycleAriaLabel: 'Interactive money cycle',
       centerTitle: 'Middle Way',
       centerSub: 'EQUILIBRIUM',
@@ -248,8 +248,8 @@ export const LOCALES = {
       title: 'Tiền là phép thử Tâm Trí.',
       subtitle:
         'Tiền tự nó không mang ý nghĩa gì. Ý nghĩa của tiền do chính chúng ta gán vào. Giác ngộ về tiền là khả năng tiếp tục quay vòng tuần hoàn này liên tục',
-      primaryCta: 'Bắt đầu đọc',
-      secondaryCta: 'Ba phần chính',
+      primaryCta: 'Kiếm Tiền',
+      secondaryCta: 'Kiểm Soát Tiền',
       cycleAriaLabel: 'Vòng tuần hoàn tương tác của tiền',
       centerTitle: 'Tâm Trung Đạo',
       centerSub: 'CÂN BẰNG',
