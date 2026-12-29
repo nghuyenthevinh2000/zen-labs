@@ -1,5 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { LOCALES } from './locales'
+import TopicPage from './TopicPage'
+
+const TOPIC_SLUGS = ['spiritual', 'business-automation', 'investment']
+
+function getTopicFromHash() {
+  if (typeof window === 'undefined') return null
+  const match = window.location.hash.match(/^#\/([^/?#]+)/)
+  if (match && TOPIC_SLUGS.includes(match[1])) {
+    return match[1]
+  }
+  return null
+}
 
 function getInitialLocale() {
   if (typeof window === 'undefined') return 'en'
@@ -220,6 +232,7 @@ function renderTestArt(id, alt) {
 
 export default function App() {
   const [lang, setLang] = useState(getInitialLocale)
+  const [activeTopic, setActiveTopic] = useState(getTopicFromHash)
   const [activeSmile, setActiveSmile] = useState(0)
   const [pauseStack, setPauseStack] = useState(false)
   const [openTest, setOpenTest] = useState(null)
@@ -236,8 +249,24 @@ export default function App() {
     setOpenFlowRow(null)
   }
 
+  const navigateTo = (topicKey) => {
+    const nextHash = topicKey ? `#/${topicKey}` : '#/'
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash
+    } else {
+      setActiveTopic(topicKey)
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
   useEffect(() => {
     const syncHash = () => {
+      const nextTopic = getTopicFromHash()
+      setActiveTopic(nextTopic)
+      if (nextTopic) {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        return
+      }
       if (window.location.hash === '#money-making') {
         setFlowTab('inflow')
         setOpenFlowRow(null)
@@ -287,13 +316,14 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = t.pageTitle
+    const topicTitle = activeTopic ? t.topics[activeTopic]?.eyebrow : null
+    document.title = topicTitle ? `Zen Labs — ${topicTitle}` : t.pageTitle
     try {
       window.localStorage.setItem('zen-labs-lang', lang)
     } catch {
       // Ignore storage errors in restricted browsing contexts.
     }
-  }, [lang, t.pageTitle])
+  }, [lang, activeTopic, t.pageTitle, t.topics])
 
   useEffect(() => {
     const targets = document.querySelectorAll('[data-reveal]')
@@ -322,24 +352,49 @@ export default function App() {
 
     targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [activeTopic])
 
   return (
     <>
       <header className="site-header">
         <div className="wrap header-inner">
-          <a className="brand" href="#top">
+          <a
+            className="brand"
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault()
+              navigateTo(null)
+            }}
+          >
             ZEN LABS
           </a>
           <div className="header-right">
             <nav className="nav" aria-label={t.navLabel}>
-              <a href="#realizations">{t.nav.realizations}</a>
-              <a href="#money-making" onClick={() => selectFlow('inflow')}>
-                {t.nav.moneyMaking}
+              <a
+                href="#/"
+                className={!activeTopic ? 'is-active' : undefined}
+                aria-current={!activeTopic ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateTo(null)
+                }}
+              >
+                {t.nav.manifesto}
               </a>
-              <a href="#money-control" onClick={() => selectFlow('outflow')}>
-                {t.nav.moneyControl}
-              </a>
+              {t.hero.actions.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  className={activeTopic === item.key ? 'is-active' : undefined}
+                  aria-current={activeTopic === item.key ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateTo(item.key)
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
             </nav>
             <div className="lang-switch" role="group" aria-label={t.langLabel}>
               <button
@@ -366,31 +421,33 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top">
-        <section className="hero" aria-label={t.hero.ariaLabel}>
-          <div className="wrap">
-            <h1 className="hero-title" data-reveal>
-              {t.hero.title}
-            </h1>
-            <p className="hero-subtitle" data-reveal>
-              {t.hero.subtitle}
-            </p>
-            <div className="hero-actions" data-reveal>
-              <a
-                className="btn-primary"
-                href="#money-making"
-                onClick={() => selectFlow('inflow')}
-              >
-                {t.hero.primaryCta}
-              </a>
-              <a
-                className="btn-secondary"
-                href="#money-control"
-                onClick={() => selectFlow('outflow')}
-              >
-                {t.hero.secondaryCta}
-              </a>
-            </div>
+      {activeTopic ? (
+        <TopicPage topicKey={activeTopic} t={t} onNavigate={navigateTo} />
+      ) : (
+        <main id="top">
+          <section className="hero" aria-label={t.hero.ariaLabel}>
+            <div className="wrap">
+              <h1 className="hero-title" data-reveal>
+                {t.hero.title}
+              </h1>
+              <p className="hero-subtitle" data-reveal>
+                {t.hero.subtitle}
+              </p>
+              <div className="hero-actions" data-reveal>
+                {t.hero.actions.map((action) => (
+                  <a
+                    key={action.key}
+                    className="btn-secondary"
+                    href={action.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateTo(action.key)
+                    }}
+                  >
+                    {action.label}
+                  </a>
+                ))}
+              </div>
 
             <div
               id="the-cycle"
@@ -805,6 +862,7 @@ export default function App() {
           </div>
         </section>
       </main>
+      )}
 
       <footer className="site-footer">
         <div className="wrap footer-inner mono">

@@ -4,18 +4,110 @@ export const LOCALES = {
     navLabel: 'Manifesto sections',
     langLabel: 'Language',
     nav: {
-      realizations: 'Realizations',
-      moneyMaking: 'Money Making',
-      moneyControl: 'Money Control',
+      manifesto: 'Manifesto',
+      spiritual: 'Spiritual',
+      businessAutomation: 'Business Automation',
+      investment: 'Investment',
+    },
+    topicBackLabel: 'Back to Money Manifesto',
+    topicExploreLabel: 'Continue the cycle',
+    topics: {
+      spiritual: {
+        eyebrow: '01 / SPIRITUAL',
+        title: 'Clarity before capital',
+        lead: 'Money amplifies what is already inside us. Spiritual practice keeps the mind steady so greed, fear, and delusion do not quietly steer our decisions.',
+        pillarsLabel: 'CORE PRACTICES',
+        pillarsTitle: 'Holding the Middle Way',
+        pillars: [
+          {
+            index: '01',
+            title: 'Awareness of attachment',
+            body: 'Notice when urgency comes from fear of scarcity or craving for status rather than real need.',
+          },
+          {
+            index: '02',
+            title: 'Right livelihood',
+            body: 'Align how you earn with what genuinely nourishes people and leaves your conscience light.',
+          },
+          {
+            index: '03',
+            title: 'Equanimity in cycles',
+            body: 'Meet both inflow and loss with calm attention, treating every swing as a mirror for growth.',
+          },
+        ],
+      },
+      'business-automation': {
+        eyebrow: '02 / BUSINESS AUTOMATION',
+        title: 'Systems that free human energy',
+        lead: 'Automation is not about doing more for the sake of speed. It removes repetitive friction so your time and focus return to meaningful work.',
+        pillarsLabel: 'CORE SYSTEMS',
+        pillarsTitle: 'Designing calm operations',
+        pillars: [
+          {
+            index: '01',
+            title: 'Repeatable workflows',
+            body: 'Document and standardize recurring steps so quality does not depend on constant firefighting.',
+          },
+          {
+            index: '02',
+            title: 'Thoughtful leverage',
+            body: 'Use software, AI, and clear handoffs to multiply output without sacrificing human care.',
+          },
+          {
+            index: '03',
+            title: 'Clean feedback loops',
+            body: 'Measure only the signals that matter so decisions stay fast, honest, and grounded.',
+          },
+        ],
+      },
+      investment: {
+        eyebrow: '03 / INVESTMENT',
+        title: 'Stewardship across time',
+        lead: 'Investing is how surplus stays in motion with patience. Good allocation protects life first, then compounds steadily without gambling away peace of mind.',
+        pillarsLabel: 'CORE PRINCIPLES',
+        pillarsTitle: 'Keeping outflow resilient',
+        pillars: [
+          {
+            index: '01',
+            title: 'Protect the foundation',
+            body: 'Keep reserves and risk boundaries clear before chasing upside or reacting to noise.',
+          },
+          {
+            index: '02',
+            title: 'Long-horizon compounding',
+            body: 'Favor durable value creation over short-term hype so time works quietly in your favor.',
+          },
+          {
+            index: '03',
+            title: 'Disciplined rebalancing',
+            body: 'Review allocations on a calm schedule rather than letting euphoria or panic set the price.',
+          },
+        ],
+      },
     },
     hero: {
       ariaLabel: 'Manifesto introduction',
       eyebrow: 'ZEN LABS / THE MONEY CYCLE',
       title: 'Money is a test of mind and heart',
       subtitle:
-        'Money itself has no meaning. We give it meaning. Learn to keep the wheel turning Realizations, Money Making, and Money Control',
-      primaryCta: 'Make Money',
-      secondaryCta: 'Control Money',
+        'Money itself has no meaning. We give it meaning. Learn to keep the wheel turning Realizations, Money Inflow, and Money Outflow',
+      actions: [
+        {
+          key: 'spiritual',
+          label: 'Spiritual',
+          href: '#/spiritual',
+        },
+        {
+          key: 'business-automation',
+          label: 'Business Automation',
+          href: '#/business-automation',
+        },
+        {
+          key: 'investment',
+          label: 'Investment',
+          href: '#/investment',
+        },
+      ],
       cycleAriaLabel: 'Interactive money cycle',
       centerTitle: 'Middle Way',
       centerSub: 'EQUILIBRIUM',
@@ -31,14 +123,14 @@ export const LOCALES = {
       },
       {
         index: '02',
-        label: 'Money Making',
+        label: 'Money Inflow',
         sub: '',
         href: '#money-making',
         pos: 'cycle-node--right',
       },
       {
         index: '03',
-        label: 'Money Control',
+        label: 'Money Outflow',
         sub: '',
         href: '#money-control',
         pos: 'cycle-node--left',
@@ -96,14 +188,14 @@ export const LOCALES = {
       },
       {
         index: '02',
-        title: 'Money Making',
+        title: 'Money Inflow',
         sub: '',
         href: '#money-making',
         summary: 'Build inflow to sustain life and test value creation.',
       },
       {
         index: '03',
-        title: 'Money Control',
+        title: 'Money Outflow',
         sub: '',
         href: '#money-control',
         summary: 'Meet outflow with structure, resilience, and composure.',
@@ -154,9 +246,9 @@ export const LOCALES = {
     ],
     flow: {
       ariaLabel: 'Inflow and outflow of money',
-      tablistLabel: 'Switch between money making and money control',
+      tablistLabel: 'Switch between money inflow and money outflow',
       inflow: {
-        tab: '02 / Money Making',
+        tab: '02 / Money Inflow',
         title: 'Inflow must happen.',
         lead: 'Without inflow, we lack the resources to sustain life—and the mirror to see how greed and value creation operate.',
         items: [
@@ -191,7 +283,7 @@ export const LOCALES = {
         ],
       },
       outflow: {
-        tab: '03 / Money Control',
+        tab: '03 / Money Outflow',
         title: 'Outflow must happen.',
         lead: 'At the exact moment money departs, our management structure, resilience, and emotional composure show most clearly.',
         items: [
@@ -229,7 +321,7 @@ export const LOCALES = {
     closing: {
       label: 'CLOSING',
       title: 'Keep the cycle turning',
-      body: 'Enlightenment with money is the ability to keep Realizations, Money Making, and Money Control in motion while holding the Middle Way. By walking through the trials of making and losing money, we face our weaknesses honestly, understand our cyclical relationship with money, and find concrete ways to mend what was broken.',
+      body: 'Enlightenment with money is the ability to keep Realizations, Money Inflow, and Money Outflow in motion while holding the Middle Way. By walking through the trials of making and losing money, we face our weaknesses honestly, understand our cyclical relationship with money, and find concrete ways to mend what was broken.',
       returnLabel: 'Return to the cycle',
     },
   },
@@ -238,9 +330,86 @@ export const LOCALES = {
     navLabel: 'Các phần chính',
     langLabel: 'Ngôn ngữ',
     nav: {
-      realizations: 'Giác Ngộ',
-      moneyMaking: 'Tiền Vào',
-      moneyControl: 'Tiền Đi',
+      manifesto: 'Tuyên Ngôn',
+      spiritual: 'Tâm Linh',
+      businessAutomation: 'Tự Động Hóa Doanh Nghiệp',
+      investment: 'Đầu Tư',
+    },
+    topicBackLabel: 'Quay lại Bản Tuyên Ngôn',
+    topicExploreLabel: 'Tiếp tục vòng tuần hoàn',
+    topics: {
+      spiritual: {
+        eyebrow: '01 / TÂM LINH',
+        title: 'Sáng suốt trước khi có tiền',
+        lead: 'Tiền khuếch đại những gì đang có sẵn bên trong chúng ta. Thực hành tâm linh giúp tâm trí vững vàng để tham, sân, si không âm thầm dẫn dắt quyết định.',
+        pillarsLabel: 'THỰC HÀNH CỐT LÕI',
+        pillarsTitle: 'Giữ vững Tâm Trung Đạo',
+        pillars: [
+          {
+            index: '01',
+            title: 'Nhận diện sự bám chấp',
+            body: 'Quan sát xem sự vội vàng đến từ nỗi sợ thiếu thốn hay nhu cầu thực sự của cuộc sống.',
+          },
+          {
+            index: '02',
+            title: 'Chánh mạng',
+            body: 'Gắn cách kiếm tiền với giá trị nuôi dưỡng con người và giữ cho lương tâm nhẹ nhàng.',
+          },
+          {
+            index: '03',
+            title: 'Bình thản trước biến động',
+            body: 'Đón nhận cả lúc tiền vào lẫn lúc mất mát với sự tỉnh thức, xem mỗi nhịp lên xuống là tấm gương soi mình.',
+          },
+        ],
+      },
+      'business-automation': {
+        eyebrow: '02 / TỰ ĐỘNG HÓA DOANH NGHIỆP',
+        title: 'Hệ thống giải phóng năng lượng con người',
+        lead: 'Tự động hóa không phải để chạy nhanh hơn một cách vô nghĩa. Nó gỡ bỏ những ma sát lặp lại để thời gian và sự tập trung quay về với công việc có giá trị.',
+        pillarsLabel: 'HỆ THỐNG CỐT LÕI',
+        pillarsTitle: 'Xây dựng vận hành êm ái',
+        pillars: [
+          {
+            index: '01',
+            title: 'Quy trình lặp lại được',
+            body: 'Chuẩn hóa các bước thường xuyên để chất lượng không phụ thuộc vào việc chữa cháy liên tục.',
+          },
+          {
+            index: '02',
+            title: 'Đòn bẩy tỉnh thức',
+            body: 'Ứng dụng phần mềm, AI và phân vai rõ ràng để nhân rộng kết quả mà vẫn giữ sự chăm chút con người.',
+          },
+          {
+            index: '03',
+            title: 'Vòng phản hồi gọn nhẹ',
+            body: 'Chỉ đo lường những tín hiệu thật sự quan trọng để quyết định luôn nhanh, trung thực và sát thực tế.',
+          },
+        ],
+      },
+      investment: {
+        eyebrow: '03 / ĐẦU TƯ',
+        title: 'Quản trị nguồn lực theo thời gian',
+        lead: 'Đầu tư là cách phần thặng dư tiếp tục lưu thông bằng sự kiên nhẫn. Phân bổ tốt sẽ bảo vệ đời sống trước, rồi tăng trưởng bền vững mà không đánh đổi sự bình an.',
+        pillarsLabel: 'NGUYÊN TẮC CỐT LÕI',
+        pillarsTitle: 'Giữ vững dòng tiền đi',
+        pillars: [
+          {
+            index: '01',
+            title: 'Bảo vệ nền tảng',
+            body: 'Giữ quỹ dự phòng và giới hạn rủi ro rõ ràng trước khi theo đuổi lợi nhuận hay phản ứng với tin nhiễu.',
+          },
+          {
+            index: '02',
+            title: 'Lãi kép dài hạn',
+            body: 'Ưu tiên giá trị bền vững thay vì cơn sóng ngắn hạn để thời gian âm thầm đứng về phía bạn.',
+          },
+          {
+            index: '03',
+            title: 'Tái cân bằng kỷ luật',
+            body: 'Rà soát danh mục theo lịch trình bình tĩnh thay vì để sự hưng phấn hay hoảng loạn quyết định giá.',
+          },
+        ],
+      },
     },
     hero: {
       ariaLabel: 'Giới thiệu bản tuyên ngôn',
@@ -248,8 +417,23 @@ export const LOCALES = {
       title: 'Tiền là phép thử Tâm Trí.',
       subtitle:
         'Tiền tự nó không mang ý nghĩa gì. Ý nghĩa của tiền do chính chúng ta gán vào. Giác ngộ về tiền là khả năng tiếp tục quay vòng tuần hoàn này liên tục',
-      primaryCta: 'Kiếm Tiền',
-      secondaryCta: 'Kiểm Soát Tiền',
+      actions: [
+        {
+          key: 'spiritual',
+          label: 'Tâm Linh',
+          href: '#/spiritual',
+        },
+        {
+          key: 'business-automation',
+          label: 'Tự Động Hóa Doanh Nghiệp',
+          href: '#/business-automation',
+        },
+        {
+          key: 'investment',
+          label: 'Đầu Tư',
+          href: '#/investment',
+        },
+      ],
       cycleAriaLabel: 'Vòng tuần hoàn tương tác của tiền',
       centerTitle: 'Tâm Trung Đạo',
       centerSub: 'CÂN BẰNG',
