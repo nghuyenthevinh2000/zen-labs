@@ -1,8 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { LOCALES } from './locales'
+import { getRouteMeta } from './seo'
 import TopicPage from './TopicPage'
 
 const TOPIC_SLUGS = ['spiritual', 'business-automation', 'investment']
+
+function getBasePath() {
+  const base = import.meta.env.BASE_URL || '/'
+  return base.endsWith('/') ? base : `${base}/`
+}
+
+function buildHref(path) {
+  return `${getBasePath()}${path.replace(/^\/+/, '')}`
+}
+
+function shouldHandleClientNav(e) {
+  return (
+    e.button === 0 &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.shiftKey &&
+    !e.altKey
+  )
+}
 
 function getTopicFromHash() {
   if (typeof window === 'undefined') return null
@@ -11,6 +31,24 @@ function getTopicFromHash() {
     return match[1]
   }
   return null
+}
+
+function getTopicFromPathname() {
+  if (typeof window === 'undefined') return null
+  const base = getBasePath()
+  let pathname = window.location.pathname
+  if (base !== '/' && pathname.startsWith(base)) {
+    pathname = `/${pathname.slice(base.length)}`
+  }
+  const segment = pathname.replace(/^\/+|\/+$/g, '').split('/')[0]
+  if (TOPIC_SLUGS.includes(segment)) {
+    return segment
+  }
+  return null
+}
+
+function getTopicFromLocation() {
+  return getTopicFromPathname() || getTopicFromHash()
 }
 
 function getLocaleFromUrl() {
@@ -27,17 +65,42 @@ function getLocaleFromUrl() {
   return null
 }
 
-function getInitialLocale() {
-  if (typeof window === 'undefined') return 'en'
+function getInitialLocale(initialLang) {
+  if (initialLang === 'vi' || initialLang === 'en') return initialLang
   const urlLang = getLocaleFromUrl()
   if (urlLang) return urlLang
-  try {
-    const saved = window.localStorage.getItem('zen-labs-lang')
-    if (saved === 'vi' || saved === 'en') return saved
-  } catch {
-    // Ignore storage errors in restricted browsing contexts.
-  }
   return 'en'
+}
+
+function upsertMetaTag(name, content) {
+  let tag = document.querySelector(`meta[name="${name}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute('name', name)
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
+function upsertCanonical(href) {
+  let link = document.querySelector('link[rel="canonical"]')
+  if (!link) {
+    link = document.createElement('link')
+    link.setAttribute('rel', 'canonical')
+    document.head.appendChild(link)
+  }
+  link.setAttribute('href', href)
+}
+
+function upsertJsonLd(jsonLd) {
+  let script = document.getElementById('zen-jsonld')
+  if (!script) {
+    script = document.createElement('script')
+    script.id = 'zen-jsonld'
+    script.type = 'application/ld+json'
+    document.head.appendChild(script)
+  }
+  script.textContent = JSON.stringify(jsonLd)
 }
 
 function renderTestArt(id, alt) {
@@ -244,9 +307,11 @@ function renderTestArt(id, alt) {
   )
 }
 
-export default function App() {
-  const [lang, setLang] = useState(getInitialLocale)
-  const [activeTopic, setActiveTopic] = useState(getTopicFromHash)
+export default function App({ initialTopic, initialLang } = {}) {
+  const [lang, setLang] = useState(() => getInitialLocale(initialLang))
+  const [activeTopic, setActiveTopic] = useState(() =>
+    initialTopic !== undefined ? initialTopic : getTopicFromLocation()
+  )
   const [activeSmile, setActiveSmile] = useState(0)
   const [pauseStack, setPauseStack] = useState(false)
   const [openTest, setOpenTest] = useState(null)
@@ -264,20 +329,52 @@ export default function App() {
   }
 
   const navigateTo = (topicKey) => {
-    const nextHash = topicKey ? `#/${topicKey}` : '#/'
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash
-    } else {
-      setActiveTopic(topicKey)
+    const targetPath = buildHref(topicKey ? `${topicKey}/` : '')
+    const nextUrl = `${targetPath}${window.location.search}`
+    if (
+      `${window.location.pathname}${window.location.search}` !== nextUrl ||
+      window.location.hash
+    ) {
+      window.history.pushState(null, '', nextUrl)
     }
+    setActiveTopic(topicKey)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   useEffect(() => {
-    const syncHash = () => {
+    if (getLocaleFromUrl()) return
+    try {
+      const saved = window.localStorage.getItem('zen-labs-lang')
+      if (saved === 'vi' || saved === 'en') {
+        setLang(saved)
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
+    }
+  }, [])
+
+  useEffect(() => {
+    const syncLocation = () => {
       const urlLang = getLocaleFromUrl()
       if (urlLang) setLang(urlLang)
-      const nextTopic = getTopicFromHash()
+
+      const legacyHashTopic = getTopicFromHash()
+      if (legacyHashTopic) {
+        const cleanPath = buildHref(`${legacyHashTopic}/`)
+        const search = new URLSearchParams(window.location.search)
+        if (urlLang) search.set('lang', urlLang)
+        const qs = search.toString()
+        window.history.replaceState(
+          null,
+          '',
+          `${cleanPath}${qs ? `?${qs}` : ''}`
+        )
+        setActiveTopic(legacyHashTopic)
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        return
+      }
+
+      const nextTopic = getTopicFromPathname()
       setActiveTopic(nextTopic)
       if (nextTopic) {
         window.scrollTo({ top: 0, behavior: 'auto' })
@@ -291,9 +388,13 @@ export default function App() {
         setOpenFlowRow(null)
       }
     }
-    syncHash()
-    window.addEventListener('hashchange', syncHash)
-    return () => window.removeEventListener('hashchange', syncHash)
+    syncLocation()
+    window.addEventListener('popstate', syncLocation)
+    window.addEventListener('hashchange', syncLocation)
+    return () => {
+      window.removeEventListener('popstate', syncLocation)
+      window.removeEventListener('hashchange', syncLocation)
+    }
   }, [])
 
   const stepSmile = (delta) => {
@@ -332,10 +433,14 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    const topicTitle = activeTopic ? t.topics[activeTopic]?.eyebrow : null
-    document.title = topicTitle ? `Zen Labs — ${topicTitle}` : t.pageTitle
+    const meta = getRouteMeta(activeTopic, lang)
+    document.title = meta.title
+    upsertMetaTag('description', meta.description)
+    if (meta.keywords) upsertMetaTag('keywords', meta.keywords)
+    upsertCanonical(meta.canonicalUrl)
+    upsertJsonLd(meta.jsonLd)
     const url = new URL(window.location.href)
-    if (url.searchParams.get('lang') !== lang) {
+    if (url.searchParams.get('lang') !== lang && (url.searchParams.has('lang') || lang !== 'en')) {
       url.searchParams.set('lang', lang)
       window.history.replaceState(null, '', url)
     }
@@ -344,7 +449,7 @@ export default function App() {
     } catch {
       // Ignore storage errors in restricted browsing contexts.
     }
-  }, [lang, activeTopic, t.pageTitle, t.topics])
+  }, [lang, activeTopic])
 
   useEffect(() => {
     const targets = document.querySelectorAll('[data-reveal]')
@@ -381,8 +486,9 @@ export default function App() {
         <div className="wrap header-inner">
           <a
             className="brand"
-            href="#/"
+            href={buildHref('/')}
             onClick={(e) => {
+              if (!shouldHandleClientNav(e)) return
               e.preventDefault()
               navigateTo(null)
             }}
@@ -392,10 +498,11 @@ export default function App() {
           <div className="header-right">
             <nav className="nav" aria-label={t.navLabel}>
               <a
-                href="#/"
+                href={buildHref('/')}
                 className={!activeTopic ? 'is-active' : undefined}
                 aria-current={!activeTopic ? 'page' : undefined}
                 onClick={(e) => {
+                  if (!shouldHandleClientNav(e)) return
                   e.preventDefault()
                   navigateTo(null)
                 }}
@@ -405,10 +512,11 @@ export default function App() {
               {t.hero.actions.map((item) => (
                 <a
                   key={item.key}
-                  href={item.href}
+                  href={buildHref(item.href)}
                   className={activeTopic === item.key ? 'is-active' : undefined}
                   aria-current={activeTopic === item.key ? 'page' : undefined}
                   onClick={(e) => {
+                    if (!shouldHandleClientNav(e)) return
                     e.preventDefault()
                     navigateTo(item.key)
                   }}
@@ -459,8 +567,9 @@ export default function App() {
                   <a
                     key={action.key}
                     className="btn-secondary"
-                    href={action.href}
+                    href={buildHref(action.href)}
                     onClick={(e) => {
+                      if (!shouldHandleClientNav(e)) return
                       e.preventDefault()
                       navigateTo(action.key)
                     }}

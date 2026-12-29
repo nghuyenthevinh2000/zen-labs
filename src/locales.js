@@ -1,6 +1,15 @@
 export const LOCALES = {
   en: {
     pageTitle: 'Zen Labs — Money Manifesto',
+    seo: {
+      home: {
+        title: 'Zen Labs — Money Manifesto',
+        description:
+          'Money itself has no meaning—we give it meaning. A calm Zen Labs manifesto connecting Spiritual & Health clarity, Business Automation, and Investment.',
+        keywords:
+          'Zen Labs, money manifesto, money inflow, money outflow, spiritual health, business automation, investment',
+      },
+    },
     navLabel: 'Manifesto sections',
     langLabel: 'Language',
     nav: {
@@ -15,24 +24,105 @@ export const LOCALES = {
       spiritual: {
         eyebrow: '01 / SPIRITUAL',
         title: 'Clarity before capital',
-        lead: 'Money amplifies what is already inside us. Spiritual practice keeps the mind steady so greed, fear, and delusion do not quietly steer our decisions.',
+        lead: 'Money amplifies the condition of your body and mind. When sleep, energy, and inner steadiness come first, greed, fear, and exhaustion stop steering your financial decisions.',
+        seo: {
+          title: 'Spiritual & Health: Clarity Before Capital — Zen Labs',
+          description:
+            'How spiritual clarity, nervous-system health, and physical vitality protect decision-making, prevent financial burnout, and anchor the Middle Way.',
+          keywords:
+            'spiritual health, mental clarity and money, nervous system regulation, burnout recovery, mindful wealth, Middle Way',
+        },
+        directAnswerLabel: 'IN BRIEF',
+        directAnswer:
+          'Spiritual and physical health shape every money decision before strategy begins. When the nervous system is depleted by poor sleep, chronic stress, or fear of scarcity, judgment narrows toward short-term reaction. Steady daily practices—awareness of attachment, restorative sleep, and equanimity through financial cycles—keep both health and capital sustainable.',
         pillarsLabel: 'CORE PRACTICES',
-        pillarsTitle: 'Holding the Middle Way',
+        pillarsTitle: 'Holding the Middle Way across mind, body, and spirit',
         pillars: [
           {
             index: '01',
-            title: 'Awareness of attachment',
-            body: 'Notice when urgency comes from fear of scarcity or craving for status rather than real need.',
+            title: 'Mind: nervous system & awareness',
+            body: 'Notice when financial urgency stems from scarcity stress or social comparison rather than real need. Slow down before making high-stakes choices.',
           },
           {
             index: '02',
-            title: 'Right livelihood',
-            body: 'Align how you earn with what genuinely nourishes people and leaves your conscience light.',
+            title: 'Body: energy, sleep & vitality',
+            body: 'Treat consistent sleep, daily movement, and unhurried meals as baseline infrastructure. Tired bodies misread risk and overreact to routine noise.',
           },
           {
             index: '03',
-            title: 'Equanimity in cycles',
-            body: 'Meet both inflow and loss with calm attention, treating every swing as a mirror for growth.',
+            title: 'Spirit: equanimity & right livelihood',
+            body: 'Earn through work that nourishes people and leaves your conscience light. Meet both inflow and loss with steady attention, not identity swings.',
+          },
+        ],
+        matrixLabel: 'PRACTICE MATRIX',
+        matrixTitle: 'Reading physical and mental signals early',
+        matrixColumns: [
+          'Signal of imbalance',
+          'How it affects health & money',
+          'Grounded practice',
+        ],
+        matrixRows: [
+          {
+            signal: 'Scarcity tension (locking tight)',
+            impact:
+              'Shallow breathing, chronic vigilance, and rigid hoarding that blocks healthy investment or generosity.',
+            practice:
+              'Audit actual runway in writing, pause for 3 slow breaths before reviewing balances, and set one clear reserve floor.',
+          },
+          {
+            signal: 'Overwork & burnout',
+            impact:
+              'Fragmented sleep, irritability, and declining judgment that trade long-term health for short-term revenue.',
+            practice:
+              'Protect a fixed sleep window, schedule screen-free recovery daily, and automate one recurring task each week.',
+          },
+          {
+            signal: 'Reactive spending or investing',
+            impact:
+              'Dopamine spikes followed by regret, driven by stress relief, status pressure, or market noise.',
+            practice:
+              'Use a 48-hour cooling rule on non-essential commitments and review allocations on a calm, fixed calendar.',
+          },
+          {
+            signal: 'Sleep & recovery neglect',
+            impact:
+              'Higher baseline anxiety, weaker impulse control, and mistaking fatigue for a crisis requiring drastic action.',
+            practice:
+              'Defer major decisions when under-rested; restore daylight, hydration, and movement before acting.',
+          },
+        ],
+        faqLabel: 'FREQUENT QUESTIONS',
+        faqTitle: 'Questions on spiritual health and money',
+        faqs: [
+          {
+            question: 'How does spiritual health affect financial decisions?',
+            answer:
+              'Spiritual health anchors your sense of enough. Without it, income and losses become tied to self-worth, which pushes decisions toward fear, greed, or impulsive overcorrection. With a steady mind, money remains a practical tool rather than an emotional test.',
+          },
+          {
+            question: 'What is the Middle Way in health, work, and money?',
+            answer:
+              'The Middle Way avoids both extremes: reckless overexertion to chase wealth and passive avoidance out of fear or shame. It means earning honestly, protecting physical energy, spending with care, and keeping money moving without losing inner balance.',
+          },
+          {
+            question: 'How do greed, anger, and delusion show up physically?',
+            answer:
+              'They often appear in the body before they appear on a spreadsheet. Greed feels like restless urgency and inability to rest. Anger and shame feel like tightness, resentment, or burnout. Delusion feels like foggy overwork—staying busy while neglecting sleep and clear priorities.',
+          },
+          {
+            question: 'What daily practices support nervous-system calm and clarity?',
+            answer:
+              'Keep practices small and repeatable: consistent sleep and wake times, ten minutes of quiet breathing or walking without a phone, simple meals that stabilize energy, and a brief evening note separating facts from anxious stories.',
+          },
+          {
+            question: 'Why does Spiritual come before Business Automation and Investment?',
+            answer:
+              'Systems and portfolios amplify the judgment of the person running them. If your mind is rushed and your body is exhausted, automation only scales chaos and investing becomes speculation. Clarity and vitality form the foundation that makes inflow and outflow reliable.',
+          },
+          {
+            question: 'How do you recover from financial burnout without quitting everything?',
+            answer:
+              'Start by stabilizing basic health signals—sleep, regular food, and daily movement—before making structural changes. Reduce non-essential decisions for 30 days, separate your identity from short-term cashflow swings, and rebuild work rhythms at a sustainable pace.',
           },
         ],
       },
@@ -40,6 +130,13 @@ export const LOCALES = {
         eyebrow: '02 / BUSINESS AUTOMATION',
         title: 'Systems that free human energy',
         lead: 'Automation is not about doing more for the sake of speed. It removes repetitive friction so your time and focus return to meaningful work.',
+        seo: {
+          title: 'Business Automation: Calm Operational Systems — Zen Labs',
+          description:
+            'Design repeatable workflows, thoughtful leverage, and clean feedback loops that free human energy for sustainable money inflow.',
+          keywords:
+            'business automation, repeatable workflows, sustainable money inflow, operational clarity, Zen Labs',
+        },
         pillarsLabel: 'CORE SYSTEMS',
         pillarsTitle: 'Designing calm operations',
         pillars: [
@@ -64,6 +161,13 @@ export const LOCALES = {
         eyebrow: '03 / INVESTMENT',
         title: 'Stewardship across time',
         lead: 'Investing is how surplus stays in motion with patience. Good allocation protects life first, then compounds steadily without gambling away peace of mind.',
+        seo: {
+          title: 'Investment: Stewardship Across Time — Zen Labs',
+          description:
+            'Protect the foundation, favor long-horizon compounding, and rebalance with discipline for resilient money outflow.',
+          keywords:
+            'long-term investment, money outflow, capital stewardship, disciplined rebalancing, Zen Labs',
+        },
         pillarsLabel: 'CORE PRINCIPLES',
         pillarsTitle: 'Keeping outflow resilient',
         pillars: [
@@ -95,17 +199,17 @@ export const LOCALES = {
         {
           key: 'spiritual',
           label: 'Spiritual',
-          href: '#/spiritual',
+          href: '/spiritual/',
         },
         {
           key: 'business-automation',
           label: 'Business Automation',
-          href: '#/business-automation',
+          href: '/business-automation/',
         },
         {
           key: 'investment',
           label: 'Investment',
-          href: '#/investment',
+          href: '/investment/',
         },
       ],
       cycleAriaLabel: 'Interactive money cycle',
@@ -327,6 +431,15 @@ export const LOCALES = {
   },
   vi: {
     pageTitle: 'Zen Labs — Tiền rất Ý Nghĩa',
+    seo: {
+      home: {
+        title: 'Zen Labs — Tiền rất Ý Nghĩa',
+        description:
+          'Tiền tự nó không mang ý nghĩa gì—ý nghĩa do chính chúng ta gán vào. Bản tuyên ngôn Zen Labs kết nối Tâm Linh & Sức Khỏe, Tự Động Hóa Doanh Nghiệp và Đầu Tư.',
+        keywords:
+          'Zen Labs, tuyên ngôn tiền bạc, tiền vào, tiền đi, tâm linh sức khỏe, tự động hóa doanh nghiệp, đầu tư',
+      },
+    },
     navLabel: 'Các phần chính',
     langLabel: 'Ngôn ngữ',
     nav: {
@@ -341,24 +454,105 @@ export const LOCALES = {
       spiritual: {
         eyebrow: '01 / TÂM LINH',
         title: 'Sáng suốt trước khi có tiền',
-        lead: 'Tiền khuếch đại những gì đang có sẵn bên trong chúng ta. Thực hành tâm linh giúp tâm trí vững vàng để tham, sân, si không âm thầm dẫn dắt quyết định.',
+        lead: 'Tiền khuếch đại trạng thái sẵn có của thân và tâm. Khi giấc ngủ, năng lượng và sự bình tĩnh được đặt trước, tham, sân và kiệt sức không còn âm thầm dẫn dắt quyết định tài chính.',
+        seo: {
+          title: 'Tâm Linh & Sức Khỏe: Sáng Suốt Trước Khi Có Tiền — Zen Labs',
+          description:
+            'Cách sức khỏe tinh thần, hệ thần kinh ổn định và năng lượng thể chất bảo vệ quyết định tài chính, phòng ngừa kiệt sức và giữ vững Tâm Trung Đạo.',
+          keywords:
+            'tâm linh sức khỏe, bình an tài chính, kiệt sức vì tiền, cân bằng hệ thần kinh, Tâm Trung Đạo, Zen Labs',
+        },
+        directAnswerLabel: 'TÓM LƯỢC',
+        directAnswer:
+          'Sức khỏe tâm linh và thể chất định hình mọi quyết định tiền bạc trước khi chiến lược bắt đầu. Khi hệ thần kinh suy kiệt vì thiếu ngủ, căng thẳng kéo dài hoặc nỗi sợ thiếu thốn, tầm nhìn thu hẹp lại thành phản ứng ngắn hạn. Thực hành đều đặn mỗi ngày—nhận diện bám chấp, ngủ sâu và bình thản qua các chu kỳ—giúp cả sức khỏe lẫn dòng tiền đều bền vững.',
         pillarsLabel: 'THỰC HÀNH CỐT LÕI',
-        pillarsTitle: 'Giữ vững Tâm Trung Đạo',
+        pillarsTitle: 'Giữ vững Tâm Trung Đạo giữa tâm, thân và tinh thần',
         pillars: [
           {
             index: '01',
-            title: 'Nhận diện sự bám chấp',
-            body: 'Quan sát xem sự vội vàng đến từ nỗi sợ thiếu thốn hay nhu cầu thực sự của cuộc sống.',
+            title: 'Tâm: hệ thần kinh & sự tỉnh thức',
+            body: 'Nhận ra khi sự vội vàng tài chính đến từ nỗi sợ thiếu thốn hay so sánh xã hội thay vì nhu cầu thực. Chậm lại một nhịp trước những quyết định lớn.',
           },
           {
             index: '02',
-            title: 'Chánh mạng',
-            body: 'Gắn cách kiếm tiền với giá trị nuôi dưỡng con người và giữ cho lương tâm nhẹ nhàng.',
+            title: 'Thân: năng lượng, giấc ngủ & sinh lực',
+            body: 'Xem giấc ngủ đều đặn, vận động mỗi ngày và bữa ăn không vội vàng là hạ tầng cơ bản. Cơ thể mệt mỏi dễ nhìn sai rủi ro và phản ứng quá mức.',
           },
           {
             index: '03',
-            title: 'Bình thản trước biến động',
-            body: 'Đón nhận cả lúc tiền vào lẫn lúc mất mát với sự tỉnh thức, xem mỗi nhịp lên xuống là tấm gương soi mình.',
+            title: 'Tinh thần: bình thản & chánh mạng',
+            body: 'Kiếm tiền từ công việc nuôi dưỡng con người và giữ lương tâm nhẹ nhàng. Đón nhận cả tiền vào lẫn mất mát với sự chú tâm ổn định.',
+          },
+        ],
+        matrixLabel: 'BẢNG THỰC HÀNH',
+        matrixTitle: 'Đọc sớm các tín hiệu của thân và tâm',
+        matrixColumns: [
+          'Tín hiệu mất cân bằng',
+          'Ảnh hưởng đến sức khỏe & tiền',
+          'Thực hành vững chãi',
+        ],
+        matrixRows: [
+          {
+            signal: 'Căng cứng vì sợ thiếu',
+            impact:
+              'Hơi thở nông, luôn cảnh giác và giữ chặt tiền quá mức, chặn đứng cả đầu tư lành mạnh lẫn sự sẻ chia.',
+            practice:
+              'Ghi rõ quỹ dự phòng thực tế ra giấy, hít thở chậm 3 nhịp trước khi xem số dư và xác định một ngưỡng an toàn rõ ràng.',
+          },
+          {
+            signal: 'Làm việc quá sức & kiệt sức',
+            impact:
+              'Giấc ngủ đứt quãng, dễ cáu gắt và phán đoán giảm sút—đổi sức khỏe dài hạn lấy doanh thu ngắn hạn.',
+            practice:
+              'Giữ cố định giờ đi ngủ, dành thời gian nghỉ không màn hình mỗi ngày và tự động hóa một việc lặp lại mỗi tuần.',
+          },
+          {
+            signal: 'Chi tiêu hoặc đầu tư theo cảm xúc',
+            impact:
+              'Hưng phấn nhanh rồi hối tiếc, bị dẫn dắt bởi nhu cầu giải tỏa căng thẳng, áp lực hình ảnh hoặc tin nhiễu thị trường.',
+            practice:
+              'Áp dụng quy tắc chờ 48 giờ cho khoản chi không thiết yếu và rà soát danh mục theo lịch cố định, bình tĩnh.',
+          },
+          {
+            signal: 'Bỏ quên giấc ngủ & hồi phục',
+            impact:
+              'Lo âu nền tăng cao, giảm khả năng kiểm soát bốc đồng và nhầm sự mệt mỏi thành khủng hoảng cần xử lý gấp.',
+            practice:
+              'Hoãn các quyết định lớn khi đang thiếu ngủ; khôi phục ánh sáng tự nhiên, nước uống và vận động trước khi hành động.',
+          },
+        ],
+        faqLabel: 'CÂU HỎI THƯỜNG GẶP',
+        faqTitle: 'Câu hỏi về tâm linh, sức khỏe và tiền bạc',
+        faqs: [
+          {
+            question: 'Sức khỏe tâm linh ảnh hưởng đến quyết định tài chính thế nào?',
+            answer:
+              'Sức khỏe tâm linh giữ vững cảm giác đủ đầy. Khi thiếu nền tảng này, thu nhập và thua lỗ dễ gắn chặt vào giá trị bản thân, kéo quyết định về phía sợ hãi, tham lam hoặc sửa sai bốc đồng. Khi tâm vững, tiền trở lại đúng vai trò công cụ thực tế.',
+          },
+          {
+            question: 'Tâm Trung Đạo trong sức khỏe, công việc và tiền bạc là gì?',
+            answer:
+              'Tâm Trung Đạo tránh cả hai cực đoan: lao lực mù quáng để chạy theo tiền bạc lẫn né tránh thụ động vì sợ hãi hay xấu hổ. Đó là kiếm tiền ngay thẳng, bảo vệ năng lượng thể chất, chi tiêu có ý thức và giữ dòng tiền lưu thông hài hòa.',
+          },
+          {
+            question: 'Tham, sân, si biểu hiện ra cơ thể như thế nào?',
+            answer:
+              'Chúng thường xuất hiện trên cơ thể trước khi hiện lên bảng tính. Tham là sự bồn chồn không nghỉ được. Sân và xấu hổ là cảm giác nặng ngực, uất ức hoặc kiệt sức. Si là sự bận rộn mơ hồ—làm việc liên tục nhưng bỏ quên giấc ngủ và ưu tiên thật sự.',
+          },
+          {
+            question: 'Những thực hành hằng ngày nào giúp hệ thần kinh dịu lại?',
+            answer:
+              'Hãy giữ thực hành nhỏ và lặp lại được: giờ ngủ thức ổn định, mười phút thở yên hoặc đi bộ không cầm điện thoại, bữa ăn giản dị giữ năng lượng đều và vài dòng ghi chép cuối ngày để tách sự thật khỏi câu chuyện lo âu.',
+          },
+          {
+            question: 'Vì sao Tâm Linh đứng trước Tự Động Hóa và Đầu Tư?',
+            answer:
+              'Hệ thống và danh mục đầu tư chỉ khuếch đại năng lực phán đoán của người vận hành. Nếu tâm vội vàng và thân kiệt sức, tự động hóa chỉ nhân rộng sự rối loạn và đầu tư biến thành đánh cược. Sự sáng suốt và sinh lực mới là nền móng bền vững.',
+          },
+          {
+            question: 'Làm sao phục hồi sau kiệt sức tài chính mà không phải bỏ hết mọi thứ?',
+            answer:
+              'Bắt đầu bằng việc ổn định các chỉ số sức khỏe cơ bản—giấc ngủ, ăn uống đều và vận động mỗi ngày—trước khi thay đổi cấu trúc công việc. Giảm bớt quyết định không thiết yếu trong 30 ngày, tách bản thân khỏi biến động dòng tiền ngắn hạn và dựng lại nhịp làm việc vừa sức.',
           },
         ],
       },
@@ -366,6 +560,13 @@ export const LOCALES = {
         eyebrow: '02 / TỰ ĐỘNG HÓA DOANH NGHIỆP',
         title: 'Hệ thống giải phóng năng lượng con người',
         lead: 'Tự động hóa không phải để chạy nhanh hơn một cách vô nghĩa. Nó gỡ bỏ những ma sát lặp lại để thời gian và sự tập trung quay về với công việc có giá trị.',
+        seo: {
+          title: 'Tự Động Hóa Doanh Nghiệp: Vận Hành Êm Ái — Zen Labs',
+          description:
+            'Xây dựng quy trình lặp lại được, đòn bẩy tỉnh thức và vòng phản hồi gọn nhẹ để giải phóng năng lượng cho dòng tiền vào bền vững.',
+          keywords:
+            'tự động hóa doanh nghiệp, quy trình vận hành, dòng tiền vào bền vững, Zen Labs',
+        },
         pillarsLabel: 'HỆ THỐNG CỐT LÕI',
         pillarsTitle: 'Xây dựng vận hành êm ái',
         pillars: [
@@ -390,6 +591,13 @@ export const LOCALES = {
         eyebrow: '03 / ĐẦU TƯ',
         title: 'Quản trị nguồn lực theo thời gian',
         lead: 'Đầu tư là cách phần thặng dư tiếp tục lưu thông bằng sự kiên nhẫn. Phân bổ tốt sẽ bảo vệ đời sống trước, rồi tăng trưởng bền vững mà không đánh đổi sự bình an.',
+        seo: {
+          title: 'Đầu Tư: Quản Trị Nguồn Lực Theo Thời Gian — Zen Labs',
+          description:
+            'Bảo vệ nền tảng, ưu tiên lãi kép dài hạn và tái cân bằng kỷ luật để giữ vững dòng tiền đi.',
+          keywords:
+            'đầu tư dài hạn, dòng tiền đi, quản trị nguồn lực, tái cân bằng kỷ luật, Zen Labs',
+        },
         pillarsLabel: 'NGUYÊN TẮC CỐT LÕI',
         pillarsTitle: 'Giữ vững dòng tiền đi',
         pillars: [
@@ -421,17 +629,17 @@ export const LOCALES = {
         {
           key: 'spiritual',
           label: 'Tâm Linh',
-          href: '#/spiritual',
+          href: '/spiritual/',
         },
         {
           key: 'business-automation',
           label: 'Tự Động Hóa Doanh Nghiệp',
-          href: '#/business-automation',
+          href: '/business-automation/',
         },
         {
           key: 'investment',
           label: 'Đầu Tư',
-          href: '#/investment',
+          href: '/investment/',
         },
       ],
       cycleAriaLabel: 'Vòng tuần hoàn tương tác của tiền',
