@@ -42,6 +42,7 @@ function buildHeadTags(meta, siteUrl) {
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`,
     `<link rel="alternate" type="text/markdown" href="${escapeHtml(mdUrl)}" />`,
     `<link rel="alternate" type="text/plain" href="${escapeHtml(llmsUrl)}" title="LLMs.txt" />`,
+    `<link rel="ai-catalog" href="/.well-known/ai-catalog.json" />`,
     `<meta property="og:site_name" content="Zen Labs" />`,
     `<meta property="og:type" content="${escapeHtml(meta.ogType)}" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
@@ -181,6 +182,7 @@ async function main() {
     'User-agent: ClaudeBot',
     'Allow: /',
     '',
+    `Agentmap: ${getAbsoluteUrl('/.well-known/ai-catalog.json', SITE_URL)}`,
     `Sitemap: ${getAbsoluteUrl('/sitemap.xml', SITE_URL)}`,
     '',
   ].join('\n')
@@ -287,6 +289,81 @@ async function main() {
   fs.writeFileSync(
     path.join(distDir, '.well-known', 'agent-skills', 'index.json'),
     `${JSON.stringify(agentSkillsIndex, null, 2)}\n`,
+    'utf-8'
+  )
+
+  // Generate /.well-known/ai-catalog.json (ARD v0.9 capability manifest)
+  const aiCatalog = {
+    specVersion: '0.9',
+    host: {
+      displayName: 'Zen Labs',
+      identifier: 'did:web:zen-labs.link',
+    },
+    entries: [
+      {
+        identifier: 'urn:air:zen-labs.link:guide:skill',
+        displayName: 'Zen Labs Agent Skills',
+        type: 'application/json',
+        url: getAbsoluteUrl('/.well-known/agent-skills/index.json', SITE_URL),
+        representativeQueries: [
+          'read Zen Labs frameworks and attribution guide',
+          'get the Zen Labs agent skill manifest',
+          'cite Zen Labs money cycle principles',
+        ],
+      },
+      {
+        identifier: 'urn:air:zen-labs.link:spiritual:doc',
+        displayName: 'Zen Labs Spiritual & Health Guide',
+        type: 'text/markdown',
+        url: getAbsoluteUrl('/spiritual/index.md', SITE_URL),
+        representativeQueries: [
+          'how does spiritual health affect financial decisions',
+          'how to recover from financial burnout sustainably',
+          'what is the Middle Way in health, work, and money',
+        ],
+      },
+      {
+        identifier: 'urn:air:zen-labs.link:manifesto:doc',
+        displayName: 'Zen Labs Money Manifesto',
+        type: 'text/markdown',
+        url: getAbsoluteUrl('/index.md', SITE_URL),
+        representativeQueries: [
+          'what is the Zen Labs money cycle',
+          'how do Realizations, Money Inflow, and Money Outflow connect',
+          'overview of Zen Labs philosophy',
+        ],
+      },
+    ],
+  }
+  fs.writeFileSync(
+    path.join(distDir, '.well-known', 'ai-catalog.json'),
+    `${JSON.stringify(aiCatalog, null, 2)}\n`,
+    'utf-8'
+  )
+
+  // Generate /.well-known/api-catalog (RFC 9727 linkset JSON)
+  const apiCatalog = {
+    linkset: [
+      {
+        anchor: getAbsoluteUrl('/', SITE_URL),
+        'service-doc': [
+          {
+            href: getAbsoluteUrl('/llms.txt', SITE_URL),
+            type: 'text/plain',
+          },
+        ],
+        'service-desc': [
+          {
+            href: getAbsoluteUrl('/.well-known/ai-catalog.json', SITE_URL),
+            type: 'application/ai-catalog+json',
+          },
+        ],
+      },
+    ],
+  }
+  fs.writeFileSync(
+    path.join(distDir, '.well-known', 'api-catalog'),
+    `${JSON.stringify(apiCatalog, null, 2)}\n`,
     'utf-8'
   )
 

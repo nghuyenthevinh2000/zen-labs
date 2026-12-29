@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LOCALES } from './locales'
 import { getRouteMeta } from './seo'
 import TopicPage from './TopicPage'
+import { registerWebMcpTools } from './webmcp'
 
 const TOPIC_SLUGS = ['spiritual', 'business-automation', 'investment']
 
@@ -318,6 +319,8 @@ export default function App({ initialTopic, initialLang } = {}) {
   const [flowTab, setFlowTab] = useState('inflow')
   const [openFlowRow, setOpenFlowRow] = useState(null)
   const dragStartX = useRef(null)
+  const langRef = useRef(lang)
+  langRef.current = lang
   const t = LOCALES[lang]
   const activeFlow = t.flow[flowTab]
   const smileBase = `${import.meta.env.BASE_URL}smiles/`
@@ -340,6 +343,14 @@ export default function App({ initialTopic, initialLang } = {}) {
     setActiveTopic(topicKey)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
+
+  useEffect(() => {
+    return registerWebMcpTools({
+      navigateTo,
+      setLang,
+      getLang: () => langRef.current,
+    })
+  }, [])
 
   useEffect(() => {
     if (getLocaleFromUrl()) return
