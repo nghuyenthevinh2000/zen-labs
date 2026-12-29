@@ -13,10 +13,24 @@ function getTopicFromHash() {
   return null
 }
 
+function getLocaleFromUrl() {
+  if (typeof window === 'undefined') return null
+  const searchParam = new URLSearchParams(window.location.search).get('lang')
+  if (searchParam === 'vi' || searchParam === 'en') return searchParam
+  const hashQueryIndex = window.location.hash.indexOf('?')
+  if (hashQueryIndex !== -1) {
+    const hashParam = new URLSearchParams(
+      window.location.hash.slice(hashQueryIndex + 1)
+    ).get('lang')
+    if (hashParam === 'vi' || hashParam === 'en') return hashParam
+  }
+  return null
+}
+
 function getInitialLocale() {
   if (typeof window === 'undefined') return 'en'
-  const param = new URLSearchParams(window.location.search).get('lang')
-  if (param === 'vi' || param === 'en') return param
+  const urlLang = getLocaleFromUrl()
+  if (urlLang) return urlLang
   try {
     const saved = window.localStorage.getItem('zen-labs-lang')
     if (saved === 'vi' || saved === 'en') return saved
@@ -261,6 +275,8 @@ export default function App() {
 
   useEffect(() => {
     const syncHash = () => {
+      const urlLang = getLocaleFromUrl()
+      if (urlLang) setLang(urlLang)
       const nextTopic = getTopicFromHash()
       setActiveTopic(nextTopic)
       if (nextTopic) {
@@ -318,6 +334,11 @@ export default function App() {
     document.documentElement.lang = lang
     const topicTitle = activeTopic ? t.topics[activeTopic]?.eyebrow : null
     document.title = topicTitle ? `Zen Labs — ${topicTitle}` : t.pageTitle
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('lang') !== lang) {
+      url.searchParams.set('lang', lang)
+      window.history.replaceState(null, '', url)
+    }
     try {
       window.localStorage.setItem('zen-labs-lang', lang)
     } catch {
