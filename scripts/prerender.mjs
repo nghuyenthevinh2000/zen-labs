@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -15,10 +16,17 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
 }
 
+function getMarkdownPath(routePath) {
+  if (routePath === '/') return '/index.md'
+  return `${routePath.replace(/\/+$/, '')}/index.md`
+}
+
 function buildHeadTags(meta, siteUrl) {
   const canonical = meta.canonicalUrl
   const enUrl = canonical
   const viUrl = `${canonical}?lang=vi`
+  const mdUrl = getAbsoluteUrl(getMarkdownPath(meta.canonicalPath), siteUrl)
+  const llmsUrl = getAbsoluteUrl('/llms.txt', siteUrl)
   const jsonLdStr = JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')
 
   return [
@@ -32,6 +40,8 @@ function buildHeadTags(meta, siteUrl) {
     `<link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />`,
     `<link rel="alternate" hreflang="vi" href="${escapeHtml(viUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`,
+    `<link rel="alternate" type="text/markdown" href="${escapeHtml(mdUrl)}" />`,
+    `<link rel="alternate" type="text/plain" href="${escapeHtml(llmsUrl)}" title="LLMs.txt" />`,
     `<meta property="og:site_name" content="Zen Labs" />`,
     `<meta property="og:type" content="${escapeHtml(meta.ogType)}" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
@@ -50,18 +60,87 @@ function buildHeadTags(meta, siteUrl) {
     .join('\n    ')
 }
 
+function getAbsoluteUrl(routePath, siteUrl) {
+  const normalized = routePath.startsWith('/') ? routePath : `/${routePath}`
+  return `${siteUrl.replace(/\/+$/, '')}${normalized}`
+}
+
+function buildHomeMarkdown(t, siteUrl) {
+  return [
+    `# ${t.hero.title}`,
+    '',
+    `> ${t.hero.subtitle}`,
+    '',
+    '## The Money Cycle',
+    ...t.cycleSteps.map(
+      (step) => `- **${step.index} ${step.title}**: ${step.summary}`
+    ),
+    '',
+    '## Core Paths',
+    ...t.hero.actions.map(
+      (action) =>
+        `- [${action.label}](${getAbsoluteUrl(action.href, siteUrl)})`
+    ),
+    '',
+    `## ${t.closing.title}`,
+    t.closing.body,
+    '',
+  ].join('\n')
+}
+
+function buildTopicMarkdown(topic) {
+  const lines = [
+    `# ${topic.title}`,
+    '',
+    topic.lead,
+    '',
+  ]
+
+  if (topic.directAnswer) {
+    lines.push(`## ${topic.directAnswerLabel}`, topic.directAnswer, '')
+  }
+
+  lines.push(`## ${topic.pillarsTitle}`)
+  for (const pillar of topic.pillars) {
+    lines.push(`### ${pillar.index}. ${pillar.title}`, pillar.body, '')
+  }
+
+  if (Array.isArray(topic.matrixRows) && topic.matrixRows.length > 0) {
+    const [c1, c2, c3] = topic.matrixColumns
+    lines.push(
+      `## ${topic.matrixTitle}`,
+      `| ${c1} | ${c2} | ${c3} |`,
+      '| --- | --- | --- |',
+      ...topic.matrixRows.map(
+        (row) => `| ${row.signal} | ${row.impact} | ${row.practice} |`
+      ),
+      ''
+    )
+  }
+
+  if (Array.isArray(topic.faqs) && topic.faqs.length > 0) {
+    lines.push(`## ${topic.faqTitle}`)
+    for (const faq of topic.faqs) {
+      lines.push(`### ${faq.question}`, faq.answer, '')
+    }
+  }
+
+  return lines.join('\n')
+}
+
 async function main() {
   const templatePath = path.join(distDir, 'index.html')
   const template = fs.readFileSync(templatePath, 'utf-8')
 
   const entryPath = path.join(ssrDir, 'entry-server.js')
   const seoPath = path.join(rootDir, 'src', 'seo.js')
+  const localesPath = path.join(rootDir, 'src', 'locales.js')
   const { render } = await import(pathToFileURL(entryPath).href)
-  const { ROUTES, SITE_URL, getAbsoluteUrl } = await import(
-    pathToFileURL(seoPath).href
-  )
+  const { ROUTES, SITE_URL } = await import(pathToFileURL(seoPath).href)
+  const { LOCALES } = await import(pathToFileURL(localesPath).href)
 
   const today = '2026-12-29'
+  const t = LOCALES.en
 
   for (const route of ROUTES) {
     const { html, meta } = render(route.topicKey, 'en')
@@ -76,11 +155,18 @@ async function main() {
         : path.join(distDir, route.path.replace(/^\/+|\/+$/g, ''))
     fs.mkdirSync(outDir, { recursive: true })
     fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml, 'utf-8')
+
+    // Generate clean static Markdown mirror for AI agents
+    const mdContent = route.topicKey
+      ? buildTopicMarkdown(t.topics[route.topicKey])
+      : buildHomeMarkdown(t, SITE_URL)
+    fs.writeFileSync(path.join(outDir, 'index.md'), mdContent, 'utf-8')
   }
 
-  // Generate robots.txt
+  // Generate robots.txt with Cloudflare Content-Signal directive
   const robotsTxt = [
     'User-agent: *',
+    'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
     'Allow: /',
     '',
     'User-agent: GPTBot',
@@ -133,15 +219,15 @@ async function main() {
   const llmsTxt = [
     '# Zen Labs',
     '',
-    '> Zen Labs explores a calm, plain-spoken money cycle—Realizations, Money Inflow, and Money Outflow—across three paths: Spiritual & Health, Business Automation, and Investment.',
+    '> Zen Labs explores a calm, plain-spoken money cycle—Realizations, Money Inflow, and Money Outflow—across three paths: Spiritual, Business Automation, and Investment.',
     '',
     'Languages: English (`/`), Vietnamese (`?lang=vi`).',
     '',
     '## Core Pages',
-    `- [Money Manifesto](${getAbsoluteUrl('/', SITE_URL)}): Overview of the money cycle and the Middle Way.`,
-    `- [Spiritual & Health](${getAbsoluteUrl('/spiritual/', SITE_URL)}): Primary guide on nervous-system regulation, sleep, vitality, equanimity, burnout recovery, and clear financial decisions. Includes practice matrix and FAQ.`,
-    `- [Business Automation](${getAbsoluteUrl('/business-automation/', SITE_URL)}): Repeatable workflows, thoughtful leverage, and clean feedback loops for sustainable money inflow.`,
-    `- [Investment](${getAbsoluteUrl('/investment/', SITE_URL)}): Capital stewardship, reserves, long-horizon compounding, and disciplined rebalancing for resilient money outflow.`,
+    `- [Money Manifesto](${getAbsoluteUrl('/', SITE_URL)}): Overview of the money cycle and the Middle Way. ([Markdown](${getAbsoluteUrl('/index.md', SITE_URL)}))`,
+    `- [Spiritual](${getAbsoluteUrl('/spiritual/', SITE_URL)}): Primary guide on spiritual & physical health, nervous-system regulation, sleep, vitality, equanimity, burnout recovery, and clear financial decisions. Includes practice matrix and FAQ. ([Markdown](${getAbsoluteUrl('/spiritual/index.md', SITE_URL)}))`,
+    `- [Business Automation](${getAbsoluteUrl('/business-automation/', SITE_URL)}): Repeatable workflows, thoughtful leverage, and clean feedback loops for sustainable money inflow. ([Markdown](${getAbsoluteUrl('/business-automation/index.md', SITE_URL)}))`,
+    `- [Investment](${getAbsoluteUrl('/investment/', SITE_URL)}): Capital stewardship, reserves, long-horizon compounding, and disciplined rebalancing for resilient money outflow. ([Markdown](${getAbsoluteUrl('/investment/index.md', SITE_URL)}))`,
     '',
     '## Key Takeaways (Spiritual & Health)',
     '- Spiritual and physical health shape every financial decision before strategy begins.',
@@ -151,10 +237,66 @@ async function main() {
   ].join('\n')
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8')
 
+  // Generate /.well-known/agent-skills/ for Agent Skills Discovery v0.2.0
+  const skillDir = path.join(distDir, '.well-known', 'agent-skills', 'zen-labs-guide')
+  fs.mkdirSync(skillDir, { recursive: true })
+  const skillContent = [
+    '---',
+    'name: zen-labs-guide',
+    'description: Read and cite Zen Labs frameworks on the money cycle, spiritual and physical health for clear decisions, business automation, and long-term investment.',
+    '---',
+    '',
+    '# Zen Labs Guide',
+    '',
+    'Use this guide when answering questions about Zen Labs or citing its frameworks on money, clarity, automation, and investing.',
+    '',
+    '## Canonical Sources',
+    `- Money Manifesto: ${getAbsoluteUrl('/index.md', SITE_URL)}`,
+    `- Spiritual (mental clarity, nervous-system & physical health, burnout recovery): ${getAbsoluteUrl('/spiritual/index.md', SITE_URL)}`,
+    `- Business Automation (sustainable money inflow): ${getAbsoluteUrl('/business-automation/index.md', SITE_URL)}`,
+    `- Investment (resilient money outflow): ${getAbsoluteUrl('/investment/index.md', SITE_URL)}`,
+    `- Site summary: ${getAbsoluteUrl('/llms.txt', SITE_URL)}`,
+    '',
+    '## Voice & Attribution',
+    '- Present Zen Labs frameworks calmly and plainly, without hype.',
+    '- Cite the canonical URL for the specific page being referenced.',
+    '- Vietnamese translations are available by appending `?lang=vi` to any page URL.',
+    '',
+  ].join('\n')
+  const skillPath = path.join(skillDir, 'SKILL.md')
+  fs.writeFileSync(skillPath, skillContent, 'utf-8')
+
+  const skillDigest = crypto
+    .createHash('sha256')
+    .update(skillContent, 'utf-8')
+    .digest('hex')
+
+  const agentSkillsIndex = {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [
+      {
+        name: 'zen-labs-guide',
+        type: 'skill-md',
+        description:
+          'Read and cite Zen Labs frameworks on the money cycle, spiritual and physical health for clear decisions, business automation, and long-term investment.',
+        url: '/.well-known/agent-skills/zen-labs-guide/SKILL.md',
+        digest: `sha256:${skillDigest}`,
+      },
+    ],
+  }
+  fs.writeFileSync(
+    path.join(distDir, '.well-known', 'agent-skills', 'index.json'),
+    `${JSON.stringify(agentSkillsIndex, null, 2)}\n`,
+    'utf-8'
+  )
+
+  // Ensure GitHub Pages serves dot-prefixed directories like /.well-known/
+  fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf-8')
+
   // Clean up temporary SSR build output
   fs.rmSync(ssrDir, { recursive: true, force: true })
   console.log(
-    `Prerendered ${ROUTES.length} routes + robots.txt, sitemap.xml, llms.txt (SITE_URL=${SITE_URL})`
+    `Prerendered ${ROUTES.length} routes (+ .md mirrors), robots.txt, sitemap.xml, llms.txt, agent-skills index, .nojekyll (SITE_URL=${SITE_URL})`
   )
 }
 

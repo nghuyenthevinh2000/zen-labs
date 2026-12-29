@@ -1,6 +1,6 @@
 import { LOCALES } from './locales.js'
 
-const DEFAULT_SITE_URL = 'https://nghuyenthevinh2000.github.io/zen-labs'
+const DEFAULT_SITE_URL = 'https://zen-labs.link'
 
 function resolveSiteUrl() {
   if (typeof process !== 'undefined' && process.env && process.env.SITE_URL) {
