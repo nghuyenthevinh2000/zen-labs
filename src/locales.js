@@ -90,7 +90,7 @@ export const LOCALES = {
       eyebrow: 'ZEN LABS / THE MONEY CYCLE',
       title: 'Money is a test of mind and heart',
       subtitle:
-        'Money itself has no meaning. We give it meaning. Learn to keep the wheel turning Realizations, Money Inflow, and Money Outflow',
+        'Money itself has no meaning. We give it meaning. We keep the wheel turning—Realizations, Money Inflow, and Money Outflow—through three paths: Spiritual clarity for the mind, Business Automation for sustainable inflow, and Investment for steady outflow.',
       actions: [
         {
           key: 'spiritual',
@@ -416,7 +416,7 @@ export const LOCALES = {
       eyebrow: 'ZEN LABS / VÒNG TUẦN HOÀN CỦA TIỀN',
       title: 'Tiền là phép thử Tâm Trí.',
       subtitle:
-        'Tiền tự nó không mang ý nghĩa gì. Ý nghĩa của tiền do chính chúng ta gán vào. Giác ngộ về tiền là khả năng tiếp tục quay vòng tuần hoàn này liên tục',
+        'Tiền tự nó không mang ý nghĩa gì. Ý nghĩa của tiền do chính chúng ta gán vào. Chúng ta giữ cho vòng tuần hoàn Giác Ngộ, Tiền Vào và Tiền Đi tiếp tục quay qua ba con đường: Tâm Linh để giữ tâm vững vàng, Tự Động Hóa Doanh Nghiệp cho dòng tiền vào bền vững, và Đầu Tư cho dòng tiền đi có kỷ luật.',
       actions: [
         {
           key: 'spiritual',
