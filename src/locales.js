@@ -17,11 +17,11 @@ export const LOCALES = {
           'Zen Labs, money manifesto, money inflow, money outflow, spiritual health, business automation, investment',
       },
       about: {
-        title: 'The Vinh Nguyen — Founder of Zen Labs',
+        title: 'Vinh The Nguyen — Founder of Zen Labs',
         description:
           'Founder and technical consultant at Zen Labs. Former Senior Product Owner at VMatrix (VBSN, Sao Khue 2026), Co-Founder/CTO at Nerd Labs, and Cosmos Vietnam DAO founder.',
         keywords:
-          'The Vinh Nguyen, Zen Labs, Founder, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+          'Vinh The Nguyen, Zen Labs, Founder, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
       },
     },
     navLabel: 'Primary sections',
@@ -37,9 +37,9 @@ export const LOCALES = {
     },
     about: {
       eyebrow: 'FOUNDER · TECHNICAL CONSULTANT · HANOI, VIETNAM',
-      name: 'The Vinh Nguyen',
+      name: 'Vinh The Nguyen',
       bio: 'Founder of Zen Labs, building GTM Agent fleets and meaningful money systems. Previously Senior Product Owner for Viet Nam Blockchain Service Network (VBSN) at VMatrix, Co-Founder/CTO at Nerd Labs, Blockchain Technical Lead for Terra Luna Classic, and Co-Founder/Technical Director at Notional Labs.',
-      avatarAlt: 'The Vinh Nguyen meditating calmly in front of a waterfall surrounded by greenery',
+      avatarAlt: 'Vinh The Nguyen meditating calmly in front of a waterfall surrounded by greenery',
       links: [
         { label: 'GitHub', href: 'https://github.com/nghuyenthevinh2000', primary: true },
         { label: 'X / Twitter', href: 'https://x.com/TheVinhNguyen4' },
@@ -719,7 +719,7 @@ export const LOCALES = {
         description:
           'Nhà sáng lập & tư vấn kỹ thuật tại Zen Labs. Cựu Senior Product Owner tại VMatrix (VBSN, Sao Khuê 2026), Co-Founder/CTO tại Nerd Labs và nhà sáng lập Cosmos Vietnam DAO.',
         keywords:
-          'Nguyễn Thế Vinh, The Vinh Nguyen, Zen Labs, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+          'Nguyễn Thế Vinh, Vinh The Nguyen, Zen Labs, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
       },
     },
     navLabel: 'Các phần chính',

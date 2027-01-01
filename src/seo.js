@@ -158,7 +158,7 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
     const seo = t.seo?.about || {
       title: `Zen Labs — ${t.nav.about}`,
       description: t.about.bio,
-      keywords: 'The Vinh Nguyen, Zen Labs, Founder',
+      keywords: 'Vinh The Nguyen, Zen Labs, Founder',
     }
     return {
       title: seo.title,
@@ -200,7 +200,7 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
             isPartOf: { '@id': websiteId },
             mainEntity: {
               '@type': 'Person',
-              name: 'The Vinh Nguyen',
+              name: 'Vinh The Nguyen',
               jobTitle: 'Founder / Technical Consultant',
               worksFor: { '@id': orgId },
               alumniOf: {
