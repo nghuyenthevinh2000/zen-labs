@@ -20,13 +20,7 @@ export const SITE_URL = resolveSiteUrl()
 
 export const ROUTES = [
   { key: 'home', path: '/', topicKey: null },
-  { key: 'spiritual', path: '/spiritual/', topicKey: 'spiritual' },
-  {
-    key: 'business-automation',
-    path: '/business-automation/',
-    topicKey: 'business-automation',
-  },
-  { key: 'investment', path: '/investment/', topicKey: 'investment' },
+  { key: 'manifesto', path: '/manifesto/', topicKey: 'manifesto' },
 ]
 
 export function getRoutePath(topicKey) {
@@ -71,9 +65,9 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
   if (!topicKey) {
     const seo = t.seo?.home || {
       title: t.pageTitle,
-      description: t.hero.subtitle,
+      description: t.gtm.hero.subtitle,
       keywords:
-        'Zen Labs, money manifesto, money inflow, money outflow, mindful wealth, spiritual health',
+        'Zen Labs, GTM Arsenal, GTM Agent fleets, SEO AEO, Lead Generation, Auto-DM, Group Management',
     }
     return {
       title: seo.title,
@@ -97,9 +91,10 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
             inLanguage: safeLang,
             isPartOf: { '@id': websiteId },
             about: [
-              { '@type': 'Thing', name: 'Spiritual and physical health' },
-              { '@type': 'Thing', name: 'Business automation' },
-              { '@type': 'Thing', name: 'Long-term investment' },
+              { '@type': 'Thing', name: 'Go-to-Market Agent fleets' },
+              { '@type': 'Thing', name: 'B2C Sales Weapons: SEO/AEO, Multi-channel Marketing, Content Agent' },
+              { '@type': 'Thing', name: 'B2B Sales Weapons: Lead Generation (1B+ profiles), Auto-DM' },
+              { '@type': 'Thing', name: 'Customer Success: Group Management' },
             ],
           },
         ],
@@ -107,91 +102,56 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
     }
   }
 
-  const topic = t.topics[topicKey]
-  const seo = topic.seo || {
-    title: `Zen Labs — ${topic.eyebrow}`,
-    description: topic.lead,
-    keywords: topic.title,
-  }
-
-  const breadcrumbSchema = {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: t.nav.manifesto,
-        item: homeUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: t.hero.actions.find((a) => a.key === topicKey)?.label || topic.title,
-        item: canonicalUrl,
-      },
-    ],
-  }
-
-  const graph = [organizationSchema, websiteSchema, breadcrumbSchema]
-
-  if (topicKey === 'spiritual') {
-    graph.push({
-      '@type': 'Article',
-      '@id': `${canonicalUrl}#article`,
-      headline: topic.title,
-      description: seo.description,
-      inLanguage: safeLang,
-      mainEntityOfPage: canonicalUrl,
-      datePublished: '2026-12-29',
-      dateModified: '2026-12-29',
-      author: { '@id': orgId },
-      publisher: { '@id': orgId },
-      about: [
-        { '@type': 'Thing', name: 'Spiritual health' },
-        { '@type': 'Thing', name: 'Mental clarity' },
-        { '@type': 'Thing', name: 'Nervous system regulation' },
-        { '@type': 'Thing', name: 'Mindful wealth' },
-        { '@type': 'Thing', name: 'Burnout recovery' },
-      ],
-    })
-
-    if (Array.isArray(topic.faqs) && topic.faqs.length > 0) {
-      graph.push({
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        mainEntity: topic.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      })
+  if (topicKey === 'manifesto') {
+    const seo = t.seo?.manifesto || {
+      title: `Zen Labs — ${t.nav.manifesto}`,
+      description: t.hero.subtitle,
+      keywords:
+        'Zen Labs, money manifesto, money inflow, money outflow, mindful wealth',
     }
-  } else {
-    graph.push({
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: seo.title,
+    return {
+      title: seo.title,
       description: seo.description,
-      inLanguage: safeLang,
-      isPartOf: { '@id': websiteId },
-    })
+      keywords: seo.keywords,
+      canonicalPath: path,
+      canonicalUrl,
+      ogType: 'website',
+      lang: safeLang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          organizationSchema,
+          websiteSchema,
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: t.nav.gtmArsenal,
+                item: homeUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: t.nav.manifesto,
+                item: canonicalUrl,
+              },
+            ],
+          },
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: seo.title,
+            description: seo.description,
+            inLanguage: safeLang,
+            isPartOf: { '@id': websiteId },
+          },
+        ],
+      },
+    }
   }
 
-  return {
-    title: seo.title,
-    description: seo.description,
-    keywords: seo.keywords,
-    canonicalPath: path,
-    canonicalUrl,
-    ogType: topicKey === 'spiritual' ? 'article' : 'website',
-    lang: safeLang,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    },
-  }
+  return getRouteMeta(null, safeLang, siteUrl)
 }

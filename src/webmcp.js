@@ -1,8 +1,6 @@
-import { LOCALES } from './locales.js'
+const VALID_TOPICS = ['gtm-arsenal', 'manifesto']
 
-const VALID_TOPICS = ['manifesto', 'spiritual', 'business-automation', 'investment']
-
-export function registerWebMcpTools({ navigateTo, setLang, getLang }) {
+export function registerWebMcpTools({ navigateTo, setLang }) {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     return () => {}
   }
@@ -21,7 +19,7 @@ export function registerWebMcpTools({ navigateTo, setLang, getLang }) {
       name: 'navigate_topic',
       title: 'Navigate to a Zen Labs page',
       description:
-        'Open a Zen Labs section: manifesto, spiritual, business-automation, or investment.',
+        'Open a Zen Labs section: gtm-arsenal or manifesto.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -29,7 +27,7 @@ export function registerWebMcpTools({ navigateTo, setLang, getLang }) {
             type: 'string',
             enum: VALID_TOPICS,
             description:
-              'Target page slug (use "manifesto" for the homepage).',
+              'Target page slug (use "gtm-arsenal" for the homepage).',
           },
         },
         required: ['topic'],
@@ -47,8 +45,8 @@ export function registerWebMcpTools({ navigateTo, setLang, getLang }) {
         if (!VALID_TOPICS.includes(topic)) {
           throw new Error(`Invalid topic: ${topic}`)
         }
-        navigateTo(topic === 'manifesto' ? null : topic)
-        return { navigatedTo: topic === 'manifesto' ? '/' : `/${topic}/` }
+        navigateTo(topic === 'gtm-arsenal' ? null : topic)
+        return { navigatedTo: topic === 'gtm-arsenal' ? '/' : `/${topic}/` }
       },
     },
     {
@@ -81,46 +79,6 @@ export function registerWebMcpTools({ navigateTo, setLang, getLang }) {
         }
         setLang(lang)
         return { lang }
-      },
-    },
-    {
-      name: 'get_spiritual_guidance',
-      title: 'Get Zen Labs Spiritual & Health guidance',
-      description:
-        'Retrieve structured Zen Labs guidance on spiritual clarity, nervous-system and physical health, burnout recovery, practice matrix, and FAQs.',
-      inputSchema: {
-        type: 'object',
-        properties: {
-          lang: {
-            type: 'string',
-            enum: ['en', 'vi'],
-            description: 'Optional language code ("en" or "vi"). Defaults to the active page language.',
-          },
-        },
-      },
-      outputSchema: {
-        type: 'object',
-        properties: {
-          title: { type: 'string' },
-          summary: { type: 'string' },
-          pillars: { type: 'array' },
-          practiceMatrix: { type: 'array' },
-          faqs: { type: 'array' },
-        },
-      },
-      annotations: {
-        readOnlyHint: true,
-      },
-      execute: async ({ lang } = {}) => {
-        const activeLang = lang === 'vi' || lang === 'en' ? lang : getLang()
-        const spiritual = LOCALES[activeLang].topics.spiritual
-        return {
-          title: spiritual.title,
-          summary: spiritual.directAnswer,
-          pillars: spiritual.pillars,
-          practiceMatrix: spiritual.matrixRows,
-          faqs: spiritual.faqs,
-        }
       },
     },
   ]

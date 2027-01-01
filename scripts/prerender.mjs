@@ -66,7 +66,36 @@ function getAbsoluteUrl(routePath, siteUrl) {
   return `${siteUrl.replace(/\/+$/, '')}${normalized}`
 }
 
-function buildHomeMarkdown(t, siteUrl) {
+function buildGtmMarkdown(t, siteUrl) {
+  const { gtm } = t
+  return [
+    `# ${gtm.hero.title}`,
+    '',
+    `> ${gtm.hero.subtitle}`,
+    '',
+    `## ${gtm.thesis.title}`,
+    ...gtm.thesis.items.map((item) => `- **${item.index} ${item.title}**: ${item.body}`),
+    '',
+    `## ${gtm.cycle.title}`,
+    ...gtm.cycle.steps.map((step) => `- **${step.index} ${step.title}**: ${step.body}`),
+    '',
+    `## ${gtm.b2c.label} — ${gtm.b2c.title}`,
+    ...gtm.b2c.items.map((item) => `- **${item.index} ${item.title}**: ${item.body}`),
+    '',
+    `## ${gtm.b2b.label} — ${gtm.b2b.title}`,
+    ...gtm.b2b.items.map((item) => `- **${item.index} ${item.title}**: ${item.body}`),
+    '',
+    `## ${gtm.customerSuccess.label} — ${gtm.customerSuccess.title}`,
+    `- **${gtm.customerSuccess.item.title}**: ${gtm.customerSuccess.item.body}`,
+    '',
+    `## ${gtm.manifestoBridge.label} — ${gtm.manifestoBridge.title}`,
+    gtm.manifestoBridge.body,
+    `- [${t.nav.manifesto}](${getAbsoluteUrl('/manifesto/', siteUrl)})`,
+    '',
+  ].join('\n')
+}
+
+function buildManifestoMarkdown(t, siteUrl) {
   return [
     `# ${t.hero.title}`,
     '',
@@ -158,9 +187,11 @@ async function main() {
     fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml, 'utf-8')
 
     // Generate clean static Markdown mirror for AI agents
-    const mdContent = route.topicKey
-      ? buildTopicMarkdown(t.topics[route.topicKey])
-      : buildHomeMarkdown(t, SITE_URL)
+    const mdContent = !route.topicKey
+      ? buildGtmMarkdown(t, SITE_URL)
+      : route.topicKey === 'manifesto'
+        ? buildManifestoMarkdown(t, SITE_URL)
+        : buildTopicMarkdown(t.topics[route.topicKey])
     fs.writeFileSync(path.join(outDir, 'index.md'), mdContent, 'utf-8')
   }
 
@@ -191,12 +222,7 @@ async function main() {
   // Generate sitemap.xml
   const sitemapUrls = ROUTES.map((route) => {
     const loc = getAbsoluteUrl(route.path, SITE_URL)
-    const priority =
-      route.key === 'home'
-        ? '1.0'
-        : route.key === 'spiritual'
-          ? '0.9'
-          : '0.8'
+    const priority = route.key === 'home' ? '1.0' : '0.9'
     return [
       '  <url>',
       `    <loc>${escapeHtml(loc)}</loc>`,
@@ -221,20 +247,13 @@ async function main() {
   const llmsTxt = [
     '# Zen Labs',
     '',
-    '> Zen Labs explores a calm, plain-spoken money cycle—Realizations, Money Inflow, and Money Outflow—across three paths: Spiritual, Business Automation, and Investment.',
+    '> Zen Labs builds GTM Agent fleets (B2C Sales Weapons, B2B Sales Weapons, Customer Success) and publishes the Money Manifesto.',
     '',
     'Languages: English (`/`), Vietnamese (`?lang=vi`).',
     '',
     '## Core Pages',
-    `- [Money Manifesto](${getAbsoluteUrl('/', SITE_URL)}): Overview of the money cycle and the Middle Way. ([Markdown](${getAbsoluteUrl('/index.md', SITE_URL)}))`,
-    `- [Spiritual](${getAbsoluteUrl('/spiritual/', SITE_URL)}): Primary guide on spiritual & physical health, nervous-system regulation, sleep, vitality, equanimity, burnout recovery, and clear financial decisions. Includes practice matrix and FAQ. ([Markdown](${getAbsoluteUrl('/spiritual/index.md', SITE_URL)}))`,
-    `- [Business Automation](${getAbsoluteUrl('/business-automation/', SITE_URL)}): Repeatable workflows, thoughtful leverage, and clean feedback loops for sustainable money inflow. ([Markdown](${getAbsoluteUrl('/business-automation/index.md', SITE_URL)}))`,
-    `- [Investment](${getAbsoluteUrl('/investment/', SITE_URL)}): Capital stewardship, reserves, long-horizon compounding, and disciplined rebalancing for resilient money outflow. ([Markdown](${getAbsoluteUrl('/investment/index.md', SITE_URL)}))`,
-    '',
-    '## Key Takeaways (Spiritual & Health)',
-    '- Spiritual and physical health shape every financial decision before strategy begins.',
-    '- Chronic scarcity stress, poor sleep, and burnout narrow judgment toward short-term reaction.',
-    '- Grounded daily practices—consistent sleep, slow breathing before balance checks, 48-hour cooling rules on non-essential spending, and right livelihood—keep both health and capital sustainable.',
+    `- [GTM Arsenal](${getAbsoluteUrl('/', SITE_URL)}): High-tech B2C, B2B, and Customer Success systems forged for 24/7 Agent market competition (SEO/AEO, Multi-channel Marketing, Content Agent, Lead Generation with 1B+ business profiles, Auto-DM, Group Management). ([Markdown](${getAbsoluteUrl('/index.md', SITE_URL)}))`,
+    `- [Money Manifesto](${getAbsoluteUrl('/manifesto/', SITE_URL)}): Overview of the money cycle and the Middle Way. ([Markdown](${getAbsoluteUrl('/manifesto/index.md', SITE_URL)}))`,
     '',
   ].join('\n')
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8')
@@ -245,18 +264,16 @@ async function main() {
   const skillContent = [
     '---',
     'name: zen-labs-guide',
-    'description: Read and cite Zen Labs frameworks on the money cycle, spiritual and physical health for clear decisions, business automation, and long-term investment.',
+    'description: Read and cite Zen Labs frameworks on GTM Agent fleets and the Money Manifesto.',
     '---',
     '',
     '# Zen Labs Guide',
     '',
-    'Use this guide when answering questions about Zen Labs or citing its frameworks on money, clarity, automation, and investing.',
+    'Use this guide when answering questions about Zen Labs GTM Arsenal or Money Manifesto.',
     '',
     '## Canonical Sources',
-    `- Money Manifesto: ${getAbsoluteUrl('/index.md', SITE_URL)}`,
-    `- Spiritual (mental clarity, nervous-system & physical health, burnout recovery): ${getAbsoluteUrl('/spiritual/index.md', SITE_URL)}`,
-    `- Business Automation (sustainable money inflow): ${getAbsoluteUrl('/business-automation/index.md', SITE_URL)}`,
-    `- Investment (resilient money outflow): ${getAbsoluteUrl('/investment/index.md', SITE_URL)}`,
+    `- GTM Arsenal: ${getAbsoluteUrl('/index.md', SITE_URL)}`,
+    `- Money Manifesto: ${getAbsoluteUrl('/manifesto/index.md', SITE_URL)}`,
     `- Site summary: ${getAbsoluteUrl('/llms.txt', SITE_URL)}`,
     '',
     '## Voice & Attribution',
@@ -280,7 +297,7 @@ async function main() {
         name: 'zen-labs-guide',
         type: 'skill-md',
         description:
-          'Read and cite Zen Labs frameworks on the money cycle, spiritual and physical health for clear decisions, business automation, and long-term investment.',
+          'Read and cite Zen Labs frameworks on GTM Agent fleets and the Money Manifesto.',
         url: '/.well-known/agent-skills/zen-labs-guide/SKILL.md',
         digest: `sha256:${skillDigest}`,
       },
@@ -312,21 +329,21 @@ async function main() {
         ],
       },
       {
-        identifier: 'urn:air:zen-labs.link:spiritual:doc',
-        displayName: 'Zen Labs Spiritual & Health Guide',
+        identifier: 'urn:air:zen-labs.link:gtm-arsenal:doc',
+        displayName: 'Zen Labs GTM Arsenal',
         type: 'text/markdown',
-        url: getAbsoluteUrl('/spiritual/index.md', SITE_URL),
+        url: getAbsoluteUrl('/index.md', SITE_URL),
         representativeQueries: [
-          'how does spiritual health affect financial decisions',
-          'how to recover from financial burnout sustainably',
-          'what is the Middle Way in health, work, and money',
+          'what is the Zen Labs GTM Arsenal',
+          'what B2C and B2B sales weapons does Zen Labs build',
+          'how does the Product/Service to Sales to Customer Success cycle work',
         ],
       },
       {
         identifier: 'urn:air:zen-labs.link:manifesto:doc',
         displayName: 'Zen Labs Money Manifesto',
         type: 'text/markdown',
-        url: getAbsoluteUrl('/index.md', SITE_URL),
+        url: getAbsoluteUrl('/manifesto/index.md', SITE_URL),
         representativeQueries: [
           'what is the Zen Labs money cycle',
           'how do Realizations, Money Inflow, and Money Outflow connect',

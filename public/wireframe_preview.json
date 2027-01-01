@@ -1,0 +1,475 @@
+{
+  "project": "ZEN LABS / GTM Agent Fleet Arsenal",
+  "directions": [
+    {
+      "id": "zen-noir-labs",
+      "name": "GTM Arsenal · Split Command",
+      "notes": "Preserves Zen Labs' dark sumi-ink ground (#0d0f0e), antique brass accent (#c9a25e), and editorial serif display type while reframing Tab 1 as a split-command arsenal across the full cycle: Product / Service → B2C / B2B Sales → Customer Success.",
+      "design": {
+        "layout": "split",
+        "visual": "interface",
+        "font": "editorial",
+        "colors": {
+          "background": "#0d0f0e",
+          "surface": "#141715",
+          "ink": "#ebe6dc",
+          "muted": "#9c988e",
+          "accent": "#c9a25e",
+          "line": "#272b28"
+        },
+        "containerWidth": "1120px",
+        "cornerRadius": "2px"
+      },
+      "hero": {
+        "eyebrow": "ZEN LABS / GTM ENGINEERING ARSENAL",
+        "topLabel": "ZEN LABS",
+        "navigation": [
+          "GTM Arsenal",
+          "Manifesto",
+          "Spiritual",
+          "Business Automation",
+          "Investment"
+        ],
+        "footerLeft": "B2C SALES · B2B SALES · CUSTOMER SUCCESS",
+        "footerRight": "TAB 01 / GTM ARSENAL"
+      },
+      "visual": {
+        "imageUrl": "",
+        "imageAlt": "",
+        "caption": "COMMAND YOUR OWN MASSIVE GTM AGENT FLEETS",
+        "index": "01 / 02",
+        "interface": {
+          "label": "THREE THEATERS / SIX SYSTEMS",
+          "title": "B2C, B2B & Customer Success",
+          "description": "B2C: SEO/AEO, Multi-channel Marketing, Content Agent. B2B: Lead Gen (1B+ profiles), Auto-DM. CS: Group Management.",
+          "metric": "1B+",
+          "metricLabel": "PROFILES ON RADAR · 24/7"
+        }
+      },
+      "wireframe": {
+        "title": "Page content / gtm arsenal · split command",
+        "rows": [
+          {
+            "label": "Header",
+            "cells": [
+              { "type": "brand", "text": "ZEN LABS", "pixels": 140 },
+              { "type": "space", "pixels": 120 },
+              { "type": "link", "text": "GTM Arsenal", "href": "/", "pixels": 110 },
+              { "type": "link", "text": "Manifesto", "href": "/manifesto/", "pixels": 100 },
+              { "type": "link", "text": "Spiritual", "href": "/spiritual/", "pixels": 90 },
+              { "type": "link", "text": "Business Automation", "href": "/business-automation/", "pixels": 160 },
+              { "type": "link", "text": "Investment", "href": "/investment/", "pixels": 100 },
+              { "type": "text", "text": "EN / VI", "pixels": 70 }
+            ]
+          },
+          {
+            "label": "Hero",
+            "cells": [
+              {
+                "type": "text",
+                "text": "ZEN LABS / GTM ENGINEERING ARSENAL\nHigh-tech weapons for 24/7 Agent market competition.\nAgents will aggressively compete across every market around the clock with compounding efficiency and scale. The winning teams command their own massive GTM Agent fleets.\nInspect the Fleet  /  Read the Manifesto",
+                "pixels": 520
+              },
+              {
+                "type": "visual",
+                "text": "THREE THEATERS / SIX SYSTEMS\nB2C, B2B & Customer Success\nB2C: SEO/AEO, Multi-channel Marketing, Content Agent.\nB2B: Lead Gen (1B+ profiles), Auto-DM.\nCS: Group Management.\n1B+  PROFILES ON RADAR · 24/7",
+                "pixels": 360
+              }
+            ]
+          },
+          {
+            "label": "Body 01 · The Thesis",
+            "id": "thesis",
+            "cells": [
+              {
+                "type": "text",
+                "text": "00 / THE SHIFT\nAgents are entering every market to compete 24/7—faster, leaner, and at relentless scale.",
+                "pixels": 440
+              },
+              {
+                "type": "text",
+                "text": "01 / THE EDGE\nManual teams cannot out-run autonomous competitors. Winners forge and control their own massive GTM Agent fleets.",
+                "pixels": 440
+              }
+            ]
+          },
+          {
+            "label": "Body 02 · The GTM Cycle",
+            "id": "gtm-cycle",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Product / Service\nCore offer shaped continuously by live market and customer signals.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "02 / B2C / B2B Sales\nAutonomous inbound (SEO/AEO, Multi-channel, Content Agent) and outbound (1B+ radar Lead Gen, Auto-DM) fleets converting demand 24/7.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "03 / Customer Success\nGroup Management turning buyers into retained communities whose feedback loops back into Product / Service.",
+                "pixels": 290
+              }
+            ]
+          },
+          {
+            "label": "Body 03 · B2C Sales Weapons",
+            "id": "b2c-tools",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / SEO / AEO\nSearch & Answer Engine Optimization working hand-in-hand—structured schema, citations, and programmatic hubs capturing demand 24/7.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "02 / Multi-channel Marketing\nSynchronized distribution engines pushing signal across every social and owned channel at fleet scale.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "03 / Content Agent\nHigh-throughput, brand-locked content factories built to out-publish and out-rank without losing voice.",
+                "pixels": 290
+              }
+            ]
+          },
+          {
+            "label": "Body 04 · B2B Sales Weapons",
+            "id": "b2b-tools",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Lead Generation\n1B+ business profiles on the radar—always-on signal detection, enrichment, and qualification pipelines running 24/7.",
+                "pixels": 440
+              },
+              {
+                "type": "text",
+                "text": "02 / Auto-DM\nPrecision direct-outreach swarms executing context-aware conversations at scale with clean human handoff.",
+                "pixels": 440
+              }
+            ]
+          },
+          {
+            "label": "Body 05 · Customer Success",
+            "id": "customer-success",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Group Management\nAlways-on community and customer group management—automated onboarding, support triage, retention pulses, and feedback loops feeding back into Product/Service.",
+                "pixels": 880
+              }
+            ]
+          },
+          {
+            "label": "Body 06 · Tab 02 · Manifesto",
+            "id": "manifesto-bridge",
+            "cells": [
+              {
+                "type": "text",
+                "text": "02 / MANIFESTO\nMoney is a test of mind and heart.\nPower at fleet scale amplifies what is inside the operator. Read the Money Cycle philosophy that anchors our Spiritual, Business Automation, and Investment pillars.",
+                "pixels": 540
+              },
+              {
+                "type": "link",
+                "text": "Open Manifesto →",
+                "href": "/manifesto/",
+                "pixels": 160
+              },
+              {
+                "type": "link",
+                "text": "Spiritual · Automation · Investment",
+                "href": "/spiritual/",
+                "pixels": 180
+              }
+            ]
+          },
+          {
+            "label": "Footer",
+            "cells": [
+              { "type": "brand", "text": "ZEN LABS", "pixels": 140 },
+              { "type": "space", "pixels": 260 },
+              { "type": "text", "text": "GTM Arsenal · Manifesto · Spiritual · Business Automation · Investment", "pixels": 480 }
+            ]
+          }
+        ]
+      },
+      "spec": {
+        "goal": {
+          "what": "Homepage landing tab for Zen Labs positioned as a GTM Engineering Arsenal—high-tech B2C, B2B, and Customer Success systems forged for 24/7 Agent market competition—with the Money Manifesto moved to Tab 2 (/manifesto/).",
+          "audience": "Founders, operators, and revenue commanders building autonomous GTM Agent fleets across Product/Service, Sales, and Customer Success.",
+          "successCriteria": "Visitors immediately grasp the 24/7 Agent competition thesis, see the closed GTM cycle (Product / Service → B2C / B2B Sales → Customer Success), recognize the three theaters (B2C: SEO/AEO, Multi-channel, Content Agent; B2B: 1B+ radar Lead Gen, Auto-DM; CS: Group Management), and navigate cleanly to Tab 2 (Manifesto)."
+        },
+        "format": {
+          "canvas": "Desktop-first layout within an 1120px container; responsive stacking at tablet and mobile widths.",
+          "safeMargins": "Fluid outer gutters of 16–48px; generous vertical spacing separated by crisp hairline dividers."
+        },
+        "layout": {
+          "grid": "Split hero (copy left, framed fleet panel right), 2-column Thesis strip, 3-column GTM Cycle row, 3-column B2C Sales Weapons row, 2-column B2B Sales Weapons row, full-width Customer Success row, and Manifesto bridge row.",
+          "placement": "Sticky translucent top nav (GTM Arsenal, Manifesto, Spiritual, Business Automation, Investment + EN/VI toggle); hero split above the fold; thesis, cycle & three weapon theaters below; Manifesto bridge and footer.",
+          "hierarchy": "Headline → active fleet overview → actions → 24/7 Agent competition thesis → GTM Cycle (Product / Service → B2C / B2B Sales → Customer Success) → B2C weapons (3 systems) → B2B weapons (2 systems) → Customer Success (Group Management) → Manifesto bridge."
+        },
+        "typeSystem": {
+          "display": "Cormorant Garamond / Georgia editorial serif, light weight, tight tracking, composed authority.",
+          "metadata": "System monospace, 10px uppercase with 0.16em tracking for fleet indices, theaters, and operational labels.",
+          "contrast": "Oversized calm serif headlines against crisp muted sans body copy (#9c988e) and stark mono callouts."
+        },
+        "colorMaterial": {
+          "foundation": "Deep sumi-ink background #0d0f0e with warm parchment ink #ebe6dc.",
+          "surfaces": "Elevated charcoal surface #141715 for the fleet panel and weapon blocks.",
+          "borders": "1px hairline borders (#272b28 / rgba(235,230,220,0.1)); subtle 2px corner radius; no loud drop shadows.",
+          "signal": "Single antique brass accent #c9a25e for active tab, indices, eyebrows, and key actions."
+        },
+        "copy": {
+          "headline": "High-tech weapons for 24/7 Agent market competition.",
+          "subtitle": "Agents will aggressively compete across every market around the clock with compounding efficiency and scale. The winning teams command their own massive GTM Agent fleets.",
+          "actions": [
+            { "label": "Inspect the Fleet", "href": "#b2c-tools" },
+            { "label": "Read the Manifesto", "href": "#manifesto-bridge" }
+          ]
+        },
+        "constraints": {
+          "font": "Preserve Zen Labs' existing editorial serif display, system sans body, and mono metadata stack.",
+          "accent": "Use only antique brass #c9a25e as the signal color.",
+          "container": "1120px maximum width, 2px corner radius, 1px hairline borders, full EN/VI locale parity."
+        },
+        "negativePrompt": [
+          "No neon cyberpunk clichés, glitch effects, or cartoon sci-fi graphics.",
+          "No unverified or invented metrics beyond the stated 1B+ business profiles on the radar.",
+          "No removal of the Money Manifesto or existing topic pages—Manifesto moves intact to /manifesto/.",
+          "No cluttered pricing tiers or pop-up widgets."
+        ]
+      }
+    },
+    {
+      "id": "editorial-blueprint",
+      "name": "Agent Fleet Labs · Centered Command",
+      "notes": "A sharper architectural centered-hero layout with 0px corners, modern sans typography, and a symmetric three-theater architecture across Product / Service → B2C / B2B Sales → Customer Success.",
+      "design": {
+        "layout": "centered",
+        "visual": "abstract",
+        "font": "modern",
+        "colors": {
+          "background": "#0c0f10",
+          "surface": "#13181a",
+          "ink": "#e8eceb",
+          "muted": "#8e9a98",
+          "accent": "#c9a25e",
+          "line": "#262e30"
+        },
+        "containerWidth": "1120px",
+        "cornerRadius": "0px"
+      },
+      "hero": {
+        "eyebrow": "ZEN LABS / AUTONOMOUS GTM FLEETS",
+        "topLabel": "ZEN LABS",
+        "navigation": [
+          "Agent Fleet Labs",
+          "Manifesto",
+          "Spiritual",
+          "Business Automation",
+          "Investment"
+        ],
+        "footerLeft": "SEO/AEO · MULTI-CHANNEL · CONTENT AGENT · 1B+ LEAD GEN · AUTO-DM · GROUP MGMT",
+        "footerRight": "TAB 01 / AGENT FLEET LABS"
+      },
+      "visual": {
+        "imageUrl": "",
+        "imageAlt": "",
+        "caption": "PRODUCT / SERVICE → B2C / B2B SALES → CUSTOMER SUCCESS",
+        "index": "01 / 02",
+        "interface": {}
+      },
+      "wireframe": {
+        "title": "Page content / agent fleet labs · centered command",
+        "rows": [
+          {
+            "label": "Header",
+            "cells": [
+              { "type": "brand", "text": "ZEN LABS", "pixels": 140 },
+              { "type": "space", "pixels": 120 },
+              { "type": "link", "text": "Agent Fleet Labs", "href": "/", "pixels": 110 },
+              { "type": "link", "text": "Manifesto", "href": "/manifesto/", "pixels": 100 },
+              { "type": "link", "text": "Spiritual", "href": "/spiritual/", "pixels": 90 },
+              { "type": "link", "text": "Business Automation", "href": "/business-automation/", "pixels": 160 },
+              { "type": "link", "text": "Investment", "href": "/investment/", "pixels": 100 },
+              { "type": "text", "text": "EN / VI", "pixels": 70 }
+            ]
+          },
+          {
+            "label": "Hero",
+            "cells": [
+              {
+                "type": "text",
+                "text": "ZEN LABS / AUTONOMOUS GTM FLEETS\nCommand your own massive GTM Agent fleets.\nHigh-tech B2C and B2B sales weapons forged for 24/7 Agent market competition—built for compounding efficiency and scale.\nB2C Fleet Weapons  /  B2B Fleet Weapons",
+                "pixels": 880
+              }
+            ]
+          },
+          {
+            "label": "Body 01 · The GTM Cycle",
+            "id": "gtm-cycle",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Product / Service\nCore offer shaped continuously by live market and customer signals.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "02 / B2C / B2B Sales\nAutonomous inbound (SEO/AEO, Multi-channel, Content Agent) and outbound (1B+ radar Lead Gen, Auto-DM) fleets converting demand 24/7.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "03 / Customer Success\nGroup Management turning buyers into retained communities whose feedback loops back into Product / Service.",
+                "pixels": 290
+              }
+            ]
+          },
+          {
+            "label": "Body 02 · Triple Fleet Architecture",
+            "id": "tracks",
+            "cells": [
+              {
+                "type": "text",
+                "text": "FLEET 01 / B2C SALES WEAPONS\nAutonomous Inbound & Reach\nSEO/AEO, Multi-channel Marketing, Content Agent",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "FLEET 02 / B2B SALES WEAPONS\nAutonomous Outbound & Pipeline\nLead Generation (1B+ profiles), Auto-DM",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "FLEET 03 / CUSTOMER SUCCESS\nRetention & Community Loop\nGroup Management",
+                "pixels": 290
+              }
+            ]
+          },
+          {
+            "label": "Body 03 · B2C Sales Weapons",
+            "id": "b2c-tools",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / SEO / AEO\nSearch & Answer Engine Optimization working hand-in-hand—structured schema, citations, and programmatic hubs capturing demand 24/7.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "02 / Multi-channel Marketing\nSynchronized distribution engines pushing signal across every social and owned channel at fleet scale.",
+                "pixels": 290
+              },
+              {
+                "type": "text",
+                "text": "03 / Content Agent\nHigh-throughput, brand-locked content factories built to out-publish and out-rank without losing voice.",
+                "pixels": 290
+              }
+            ]
+          },
+          {
+            "label": "Body 04 · B2B Sales Weapons",
+            "id": "b2b-tools",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Lead Generation\n1B+ business profiles on the radar—always-on signal detection, enrichment, and qualification pipelines running 24/7.",
+                "pixels": 440
+              },
+              {
+                "type": "text",
+                "text": "02 / Auto-DM\nPrecision direct-outreach swarms executing context-aware conversations at scale with clean human handoff.",
+                "pixels": 440
+              }
+            ]
+          },
+          {
+            "label": "Body 05 · Customer Success",
+            "id": "customer-success",
+            "cells": [
+              {
+                "type": "text",
+                "text": "01 / Group Management\nAlways-on community and customer group management—automated onboarding, support triage, retention pulses, and feedback loops feeding back into Product/Service.",
+                "pixels": 880
+              }
+            ]
+          },
+          {
+            "label": "Body 06 · Tab 02 · Manifesto",
+            "id": "manifesto-bridge",
+            "cells": [
+              {
+                "type": "text",
+                "text": "TAB 02 / MANIFESTO\nMoney is a test of mind and heart.\nFleet power needs inner steadiness. Read the full Money Cycle philosophy.",
+                "pixels": 640
+              },
+              {
+                "type": "link",
+                "text": "Open Manifesto →",
+                "href": "/manifesto/",
+                "pixels": 220
+              }
+            ]
+          },
+          {
+            "label": "Footer",
+            "cells": [
+              { "type": "brand", "text": "ZEN LABS", "pixels": 140 },
+              { "type": "space", "pixels": 260 },
+              { "type": "text", "text": "Agent Fleet Labs · Manifesto · Spiritual · Business Automation · Investment", "pixels": 480 }
+            ]
+          }
+        ]
+      },
+      "spec": {
+        "goal": {
+          "what": "Architectural centered-command landing tab for Zen Labs focused on autonomous GTM Agent fleets across the full cycle (Product / Service → B2C / B2B Sales → Customer Success), moving the Manifesto to Tab 2 (/manifesto/).",
+          "audience": "Technical founders, B2B/B2C growth engineers, and agency operators deploying always-on GTM fleets for compounding efficiency and scale.",
+          "successCriteria": "Immediate clarity on the closed cycle (Product / Service → B2C / B2B Sales → Customer Success), the three theaters (B2C, B2B with 1B+ radar profiles, Customer Success Group Management), and Tab 2 (Manifesto)."
+        },
+        "format": {
+          "canvas": "Centered single-axis layout inside an 1120px container with crisp horizontal rules; responsive stacking on tablet and mobile.",
+          "safeMargins": "Fluid outer gutters of 16–48px; consistent architectural grid alignment across rows."
+        },
+        "layout": {
+          "grid": "Centered hero above a 3-column GTM Cycle row and 3-column Triple Fleet Architecture strip, followed by 3-column B2C Sales Weapons, 2-column B2B Sales Weapons, full-width Customer Success row, and Manifesto bridge row.",
+          "placement": "Sticky translucent header (Agent Fleet Labs, Manifesto, Spiritual, Business Automation, Investment + EN/VI); centered hero; closed GTM cycle; three-theater architecture; weapon breakdowns; Manifesto link row.",
+          "hierarchy": "Centered headline → dual fleet jump actions → GTM Cycle (Product / Service → B2C / B2B Sales → Customer Success) → triple fleet architecture → weapon breakdowns → Customer Success (Group Management) → Tab 2 Manifesto bridge."
+        },
+        "typeSystem": {
+          "display": "Clean modern sans display (-apple-system / Helvetica Neue / system-ui) with tight tracking and crisp geometry.",
+          "metadata": "System monospace, 10px uppercase with wide tracking for fleet indices and operational labels.",
+          "contrast": "Sharp cool-off-white ink (#e8eceb) over deep slate-black (#0c0f10) with restrained muted labels (#8e9a98)."
+        },
+        "colorMaterial": {
+          "foundation": "Deep slate-black #0c0f10 with crisp off-white ink #e8eceb.",
+          "surfaces": "Matte slate surface #13181a for structured fleet and weapon blocks.",
+          "borders": "Sharp 1px architectural rules (#262e30); 0px corner radius; zero blur shadows.",
+          "signal": "Restrained antique brass #c9a25e linking back to the Zen Labs brand identity."
+        },
+        "copy": {
+          "headline": "Command your own massive GTM Agent fleets.",
+          "subtitle": "High-tech B2C and B2B sales weapons forged for 24/7 Agent market competition—built for compounding efficiency and scale.",
+          "actions": [
+            { "label": "B2C Fleet Weapons", "href": "#b2c-tools" },
+            { "label": "B2B Fleet Weapons", "href": "#b2b-tools" }
+          ]
+        },
+        "constraints": {
+          "font": "Modern system sans display paired with monospace metadata for a clean command-blueprint feel.",
+          "accent": "Single antique brass accent #c9a25e.",
+          "container": "1120px maximum width, 0px corners, crisp 1px borders, full EN/VI parity."
+        },
+        "negativePrompt": [
+          "No soft glassmorphism, rounded pill bloat, or glowing neon borders.",
+          "No unverified or invented metrics beyond the stated 1B+ business profiles on the radar.",
+          "No removal of the Manifesto—it moves intact to /manifesto/.",
+          "No unrequested forms, chatbots, or decorative widgets."
+        ]
+      }
+    }
+  ]
+}

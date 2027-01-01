@@ -1,8 +1,15 @@
 export const LOCALES = {
   en: {
-    pageTitle: 'Zen Labs — Money Manifesto',
+    pageTitle: 'Zen Labs — GTM Arsenal',
     seo: {
       home: {
+        title: 'Zen Labs — GTM Arsenal',
+        description:
+          'High-tech B2C, B2B, and Customer Success systems forged for 24/7 Agent market competition. Command your own massive GTM Agent fleets across SEO/AEO, Multi-channel Marketing, Content Agent, Lead Generation (1B+ profiles), Auto-DM, and Group Management.',
+        keywords:
+          'Zen Labs, GTM Arsenal, GTM Agent fleets, SEO AEO, Multi-channel Marketing, Content Agent, Lead Generation, 1B business profiles, Auto-DM, Group Management',
+      },
+      manifesto: {
         title: 'Zen Labs — Money Manifesto',
         description:
           'Money itself has no meaning—we give it meaning. A calm Zen Labs manifesto connecting Spiritual & Health clarity, Business Automation, and Investment.',
@@ -10,13 +17,130 @@ export const LOCALES = {
           'Zen Labs, money manifesto, money inflow, money outflow, spiritual health, business automation, investment',
       },
     },
-    navLabel: 'Manifesto sections',
+    navLabel: 'Primary sections',
     langLabel: 'Language',
+    footerNav: 'GTM Arsenal · Money Manifesto',
     nav: {
-      manifesto: 'Manifesto',
+      gtmArsenal: 'GTM Arsenal',
+      manifesto: 'Money Manifesto',
       spiritual: 'Spiritual',
       businessAutomation: 'Business Automation',
       investment: 'Investment',
+    },
+    gtm: {
+      hero: {
+        ariaLabel: 'GTM Arsenal introduction',
+        eyebrow: 'ZEN LABS / GTM ENGINEERING ARSENAL',
+        title: 'Arsenal for 24/7 Agent market competition.',
+        subtitle:
+          'Agents will aggressively compete across every market around the clock with compounding efficiency and scale. The winning teams command their own massive GTM Agent fleets.',
+        primaryAction: {
+          label: 'Inspect the Fleet',
+          href: '#b2c-tools',
+        },
+        secondaryAction: {
+          label: 'Read the Manifesto',
+          href: '/manifesto/',
+        },
+        panel: {
+          label: 'THREE THEATERS / SIX SYSTEMS',
+          title: 'B2C, B2B & Customer Success',
+          description:
+            'B2C: SEO/AEO, Multi-channel Marketing, Content Agent. B2B: Lead Gen (1B+ profiles), Auto-DM. CS: Group Management.',
+          metric: '1B+',
+          metricLabel: 'PROFILES ON RADAR · 24/7',
+        },
+      },
+      thesis: {
+        label: 'THE THESIS',
+        title: 'Why GTM fleets decide the market',
+        items: [
+          {
+            index: '00 / THE SHIFT',
+            title: 'Autonomous competition runs 24/7',
+            body: 'Agents are entering every market to compete 24/7—faster, leaner, and at relentless scale.',
+          },
+          {
+            index: '01 / THE EDGE',
+            title: 'Command your own fleet',
+            body: 'Manual teams cannot out-run autonomous competitors. Winners forge and control their own massive GTM Agent fleets.',
+          },
+        ],
+      },
+      cycle: {
+        label: 'THE GTM CYCLE',
+        title: 'Product / Service → B2C / B2B Sales → Customer Success',
+        steps: [
+          {
+            index: '01',
+            title: 'Product / Service',
+            body: 'Core offer shaped continuously by live market and customer signals.',
+          },
+          {
+            index: '02',
+            title: 'B2C / B2B Sales',
+            body: 'Autonomous inbound (SEO/AEO, Multi-channel, Content Agent) and outbound (1B+ radar Lead Gen, Auto-DM) fleets converting demand 24/7.',
+          },
+          {
+            index: '03',
+            title: 'Customer Success',
+            body: 'Group Management turning buyers into retained communities whose feedback loops back into Product / Service.',
+          },
+        ],
+        loopNote: '↺ Customer feedback feeds directly back into Product / Service',
+      },
+      b2c: {
+        label: 'THEATER 01 / B2C SALES WEAPONS',
+        title: 'Autonomous inbound & reach',
+        items: [
+          {
+            index: '01',
+            title: 'SEO / AEO',
+            body: 'Search & Answer Engine Optimization working hand-in-hand—structured schema, citations, and programmatic hubs capturing demand 24/7.',
+          },
+          {
+            index: '02',
+            title: 'Multi-channel Marketing',
+            body: 'Synchronized distribution engines pushing signal across every social and owned channel at fleet scale.',
+          },
+          {
+            index: '03',
+            title: 'Content Agent',
+            body: 'High-throughput, brand-locked content factories built to out-publish and out-rank without losing voice.',
+          },
+        ],
+      },
+      b2b: {
+        label: 'THEATER 02 / B2B SALES WEAPONS',
+        title: 'Autonomous outbound & pipeline',
+        items: [
+          {
+            index: '01',
+            title: 'Lead Generation',
+            body: '1B+ business profiles on the radar—always-on signal detection, enrichment, and qualification pipelines running 24/7.',
+          },
+          {
+            index: '02',
+            title: 'Auto-DM',
+            body: 'Precision direct-outreach swarms executing context-aware conversations at scale with clean human handoff.',
+          },
+        ],
+      },
+      customerSuccess: {
+        label: 'THEATER 03 / CUSTOMER SUCCESS',
+        title: 'Retention & community loop',
+        item: {
+          index: '01 / GROUP MANAGEMENT',
+          title: 'Group Management',
+          body: 'Always-on community and customer group management—automated onboarding, support triage, retention pulses, and feedback loops feeding back into Product/Service.',
+        },
+      },
+      manifestoBridge: {
+        label: '02 / MANIFESTO',
+        title: 'Money is a test of mind and heart.',
+        body: 'Power at fleet scale amplifies what is inside the operator. Read the Money Cycle philosophy that anchors our Spiritual, Business Automation, and Investment pillars.',
+        cta: 'Open Manifesto →',
+      },
     },
     topicBackLabel: 'Back to Money Manifesto',
     topicExploreLabel: 'Continue the cycle',
@@ -430,9 +554,16 @@ export const LOCALES = {
     },
   },
   vi: {
-    pageTitle: 'Zen Labs — Tiền rất Ý Nghĩa',
+    pageTitle: 'Zen Labs — Kho Vũ Khí GTM',
     seo: {
       home: {
+        title: 'Zen Labs — Kho Vũ Khí GTM',
+        description:
+          'Hệ thống vũ khí công nghệ cao B2C, B2B và Chăm Sóc Khách Hàng được rèn cho cuộc cạnh tranh thị trường 24/7 giữa các Agent. Làm chủ hạm đội GTM Agent của riêng bạn.',
+        keywords:
+          'Zen Labs, Kho Vũ Khí GTM, hạm đội Agent, SEO AEO, Marketing đa kênh, Content Agent, Lead Generation, 1 tỷ hồ sơ doanh nghiệp, Auto-DM, Quản lý cộng đồng',
+      },
+      manifesto: {
         title: 'Zen Labs — Tiền rất Ý Nghĩa',
         description:
           'Tiền tự nó không mang ý nghĩa gì—ý nghĩa do chính chúng ta gán vào. Bản tuyên ngôn Zen Labs kết nối Tâm Linh & Sức Khỏe, Tự Động Hóa Doanh Nghiệp và Đầu Tư.',
@@ -442,11 +573,128 @@ export const LOCALES = {
     },
     navLabel: 'Các phần chính',
     langLabel: 'Ngôn ngữ',
+    footerNav: 'Kho Vũ Khí GTM · Tuyên Ngôn Tiền Bạc',
     nav: {
-      manifesto: 'Tuyên Ngôn',
+      gtmArsenal: 'Kho Vũ Khí GTM',
+      manifesto: 'Tuyên Ngôn Tiền Bạc',
       spiritual: 'Tâm Linh',
       businessAutomation: 'Tự Động Hóa Doanh Nghiệp',
       investment: 'Đầu Tư',
+    },
+    gtm: {
+      hero: {
+        ariaLabel: 'Giới thiệu Kho Vũ Khí GTM',
+        eyebrow: 'ZEN LABS / KHO VŨ KHÍ KỸ THUẬT GTM',
+        title: 'Vũ khí công nghệ cao cho cuộc cạnh tranh thị trường 24/7 của Agent.',
+        subtitle:
+          'Các Agent sẽ cạnh tranh quyết liệt trên mọi thị trường suốt ngày đêm với hiệu suất và quy mô tăng theo cấp số nhân. Đội ngũ chiến thắng là đội ngũ kiểm soát hạm đội GTM Agent khổng lồ của riêng mình.',
+        primaryAction: {
+          label: 'Xem Hạm Đội',
+          href: '#b2c-tools',
+        },
+        secondaryAction: {
+          label: 'Đọc Tuyên Ngôn',
+          href: '/manifesto/',
+        },
+        panel: {
+          label: 'BA MẶT TRẬN / SÁU HỆ THỐNG',
+          title: 'B2C, B2B & Chăm Sóc Khách Hàng',
+          description:
+            'B2C: SEO/AEO, Marketing đa kênh, Content Agent. B2B: Lead Gen (1 tỷ+ hồ sơ), Auto-DM. CS: Quản lý nhóm.',
+          metric: '1B+',
+          metricLabel: 'HỒ SƠ TRÊN RADAR · 24/7',
+        },
+      },
+      thesis: {
+        label: 'LUẬN ĐIỂM',
+        title: 'Vì sao hạm đội GTM quyết định thị trường',
+        items: [
+          {
+            index: '00 / CHUYỂN DỊCH',
+            title: 'Cạnh tranh tự hành chạy 24/7',
+            body: 'Các Agent đang bước vào mọi thị trường để cạnh tranh 24/7—nhanh hơn, tinh gọn hơn và ở quy mô không ngừng nghỉ.',
+          },
+          {
+            index: '01 / LỢI THẾ',
+            title: 'Làm chủ hạm đội của riêng bạn',
+            body: 'Đội ngũ thủ công không thể chạy nhanh hơn đối thủ tự hành. Người chiến thắng tự rèn và điều khiển hạm đội GTM Agent khổng lồ của mình.',
+          },
+        ],
+      },
+      cycle: {
+        label: 'VÒNG TUẦN HOÀN GTM',
+        title: 'Sản phẩm / Dịch vụ → Bán hàng B2C / B2B → Chăm sóc khách hàng',
+        steps: [
+          {
+            index: '01',
+            title: 'Sản phẩm / Dịch vụ',
+            body: 'Giá trị cốt lõi được tinh chỉnh liên tục từ tín hiệu thị trường và khách hàng thực tế.',
+          },
+          {
+            index: '02',
+            title: 'Bán hàng B2C / B2B',
+            body: 'Hạm đội inbound (SEO/AEO, Đa kênh, Content Agent) và outbound (Lead Gen 1 tỷ+ hồ sơ, Auto-DM) chuyển đổi nhu cầu 24/7.',
+          },
+          {
+            index: '03',
+            title: 'Chăm sóc khách hàng',
+            body: 'Quản lý nhóm biến người mua thành cộng đồng gắn bó với vòng phản hồi quay ngược về Sản phẩm / Dịch vụ.',
+          },
+        ],
+        loopNote: '↺ Phản hồi khách hàng quay ngược lại nâng cấp Sản phẩm / Dịch vụ',
+      },
+      b2c: {
+        label: 'MẶT TRẬN 01 / VŨ KHÍ BÁN HÀNG B2C',
+        title: 'Inbound & phủ sóng tự hành',
+        items: [
+          {
+            index: '01',
+            title: 'SEO / AEO',
+            body: 'Tối ưu hóa Công cụ Tìm kiếm & Công cụ Trả lời song hành—schema có cấu trúc, trích dẫn và hệ thống trang đích đón nhu cầu 24/7.',
+          },
+          {
+            index: '02',
+            title: 'Marketing đa kênh',
+            body: 'Động cơ phân phối đồng bộ đẩy tín hiệu qua mọi kênh mạng xã hội và kênh sở hữu ở quy mô hạm đội.',
+          },
+          {
+            index: '03',
+            title: 'Content Agent',
+            body: 'Nhà máy nội dung tốc độ cao, khóa chặt giọng thương hiệu để xuất bản và dẫn đầu mà không mất bản sắc.',
+          },
+        ],
+      },
+      b2b: {
+        label: 'MẶT TRẬN 02 / VŨ KHÍ BÁN HÀNG B2B',
+        title: 'Outbound & pipeline tự hành',
+        items: [
+          {
+            index: '01',
+            title: 'Lead Generation',
+            body: 'Hơn 1 tỷ hồ sơ doanh nghiệp trên radar—phát hiện tín hiệu, làm giàu dữ liệu và lọc khách hàng chạy 24/7.',
+          },
+          {
+            index: '02',
+            title: 'Auto-DM',
+            body: 'Đội hình tiếp cận trực tiếp chính xác, triển khai hội thoại theo ngữ cảnh ở quy mô lớn và bàn giao mượt cho con người.',
+          },
+        ],
+      },
+      customerSuccess: {
+        label: 'MẶT TRẬN 03 / CHĂM SÓC KHÁCH HÀNG',
+        title: 'Giữ chân & vòng lặp cộng đồng',
+        item: {
+          index: '01 / QUẢN LÝ NHÓM',
+          title: 'Quản lý nhóm (Group Management)',
+          body: 'Quản lý cộng đồng và nhóm khách hàng liên tục—onboarding tự động, phân loại hỗ trợ, đo nhịp giữ chân và vòng phản hồi quay về Sản phẩm / Dịch vụ.',
+        },
+      },
+      manifestoBridge: {
+        label: '02 / TUYÊN NGÔN',
+        title: 'Tiền là phép thử Tâm Trí.',
+        body: 'Sức mạnh ở quy mô hạm đội khuếch đại những gì nằm bên trong người điều khiển. Đọc triết lý Vòng Tuần Hoàn Của Tiền làm nền cho Tâm Linh, Tự Động Hóa và Đầu Tư.',
+        cta: 'Mở Tuyên Ngôn →',
+      },
     },
     topicBackLabel: 'Quay lại Bản Tuyên Ngôn',
     topicExploreLabel: 'Tiếp tục vòng tuần hoàn',

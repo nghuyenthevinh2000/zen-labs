@@ -147,6 +147,17 @@ export default function TopicPage({ topicKey, t, onNavigate }) {
                 onNavigate(null)
               }}
             >
+              {t.nav.gtmArsenal}
+            </a>
+            <a
+              className="btn-secondary"
+              href={withBase('/manifesto/')}
+              onClick={(e) => {
+                if (!shouldHandleClientNav(e)) return
+                e.preventDefault()
+                onNavigate('manifesto')
+              }}
+            >
               {t.nav.manifesto}
             </a>
             {otherTopics.map((item) => (

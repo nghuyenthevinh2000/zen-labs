@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { LOCALES } from './locales'
 import { getRouteMeta } from './seo'
-import TopicPage from './TopicPage'
+import GtmArsenalPage from './GtmArsenalPage'
 import { registerWebMcpTools } from './webmcp'
 
-const TOPIC_SLUGS = ['spiritual', 'business-automation', 'investment']
+const TOPIC_SLUGS = ['manifesto']
 
 function getBasePath() {
   const base = import.meta.env.BASE_URL || '/'
@@ -387,16 +387,22 @@ export default function App({ initialTopic, initialLang } = {}) {
 
       const nextTopic = getTopicFromPathname()
       setActiveTopic(nextTopic)
-      if (nextTopic) {
+      if (nextTopic && nextTopic !== 'manifesto') {
         window.scrollTo({ top: 0, behavior: 'auto' })
         return
       }
-      if (window.location.hash === '#money-making') {
-        setFlowTab('inflow')
-        setOpenFlowRow(null)
-      } else if (window.location.hash === '#money-control') {
-        setFlowTab('outflow')
-        setOpenFlowRow(null)
+      if (nextTopic === 'manifesto') {
+        if (window.location.hash === '#money-making') {
+          setFlowTab('inflow')
+          setOpenFlowRow(null)
+          return
+        } else if (window.location.hash === '#money-control') {
+          setFlowTab('outflow')
+          setOpenFlowRow(null)
+          return
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        return
       }
     }
     syncLocation()
@@ -504,6 +510,14 @@ export default function App({ initialTopic, initialLang } = {}) {
               navigateTo(null)
             }}
           >
+            <img
+              className="brand-logo"
+              src={buildHref('logo.svg')}
+              alt=""
+              width="24"
+              height="24"
+              aria-hidden="true"
+            />
             ZEN LABS
           </a>
           <div className="header-right">
@@ -518,23 +532,20 @@ export default function App({ initialTopic, initialLang } = {}) {
                   navigateTo(null)
                 }}
               >
+                {t.nav.gtmArsenal}
+              </a>
+              <a
+                href={buildHref('/manifesto/')}
+                className={activeTopic === 'manifesto' ? 'is-active' : undefined}
+                aria-current={activeTopic === 'manifesto' ? 'page' : undefined}
+                onClick={(e) => {
+                  if (!shouldHandleClientNav(e)) return
+                  e.preventDefault()
+                  navigateTo('manifesto')
+                }}
+              >
                 {t.nav.manifesto}
               </a>
-              {t.hero.actions.map((item) => (
-                <a
-                  key={item.key}
-                  href={buildHref(item.href)}
-                  className={activeTopic === item.key ? 'is-active' : undefined}
-                  aria-current={activeTopic === item.key ? 'page' : undefined}
-                  onClick={(e) => {
-                    if (!shouldHandleClientNav(e)) return
-                    e.preventDefault()
-                    navigateTo(item.key)
-                  }}
-                >
-                  {item.label}
-                </a>
-              ))}
             </nav>
             <div className="lang-switch" role="group" aria-label={t.langLabel}>
               <button
@@ -561,8 +572,8 @@ export default function App({ initialTopic, initialLang } = {}) {
         </div>
       </header>
 
-      {activeTopic ? (
-        <TopicPage topicKey={activeTopic} t={t} onNavigate={navigateTo} />
+      {!activeTopic ? (
+        <GtmArsenalPage t={t} onNavigate={navigateTo} />
       ) : (
         <main id="top">
           <section className="hero" aria-label={t.hero.ariaLabel}>
@@ -573,22 +584,6 @@ export default function App({ initialTopic, initialLang } = {}) {
               <p className="hero-subtitle" data-reveal>
                 {t.hero.subtitle}
               </p>
-              <div className="hero-actions" data-reveal>
-                {t.hero.actions.map((action) => (
-                  <a
-                    key={action.key}
-                    className="btn-secondary"
-                    href={buildHref(action.href)}
-                    onClick={(e) => {
-                      if (!shouldHandleClientNav(e)) return
-                      e.preventDefault()
-                      navigateTo(action.key)
-                    }}
-                  >
-                    {action.label}
-                  </a>
-                ))}
-              </div>
 
             <div
               id="the-cycle"
@@ -1008,6 +1003,25 @@ export default function App({ initialTopic, initialLang } = {}) {
       <footer className="site-footer">
         <div className="wrap footer-inner mono">
           <span>ZEN LABS</span>
+          <div className="footer-links">
+            <a
+              className="footer-icon-link"
+              href="https://github.com/GTM-Zen-Labs"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zen Labs on GitHub"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </a>
+          </div>
         </div>
       </footer>
     </>
