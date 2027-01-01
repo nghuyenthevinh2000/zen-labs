@@ -17,11 +17,11 @@ export const LOCALES = {
           'Zen Labs, money manifesto, money inflow, money outflow, spiritual health, business automation, investment',
       },
       about: {
-        title: 'Vinh The Nguyen — Founder of Zen Labs',
+        title: 'Vinh The Nguyen — GTM Engineer - Security Consultant',
         description:
-          'Founder and technical consultant at Zen Labs. Former Senior Product Owner at VMatrix (VBSN, Sao Khue 2026), Co-Founder/CTO at Nerd Labs, and Cosmos Vietnam DAO founder.',
+          'GTM Engineer - Security Consultant at Zen Labs. Former Senior Product Owner at VMatrix (VBSN, Sao Khue 2026), Co-Founder/CTO at Nerd Labs, and Cosmos Vietnam DAO founder.',
         keywords:
-          'Vinh The Nguyen, Zen Labs, Founder, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+          'Vinh The Nguyen, Zen Labs, GTM Engineer, Security Consultant, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
       },
     },
     navLabel: 'Primary sections',
@@ -36,9 +36,9 @@ export const LOCALES = {
       investment: 'Investment',
     },
     about: {
-      eyebrow: 'FOUNDER · TECHNICAL CONSULTANT · HANOI, VIETNAM',
+      eyebrow: 'GTM ENGINEER - SECURITY CONSULTANT · HANOI, VIETNAM',
       name: 'Vinh The Nguyen',
-      bio: 'Founder of Zen Labs, building GTM Agent fleets and meaningful money systems. Previously Senior Product Owner for Viet Nam Blockchain Service Network (VBSN) at VMatrix, Co-Founder/CTO at Nerd Labs, Blockchain Technical Lead for Terra Luna Classic, and Co-Founder/Technical Director at Notional Labs.',
+      bio: 'GTM Engineer - Security Consultant at Zen Labs, building GTM Agent fleets and meaningful money systems. Previously Senior Product Owner for Viet Nam Blockchain Service Network (VBSN) at VMatrix, Co-Founder/CTO at Nerd Labs, Blockchain Technical Lead for Terra Luna Classic, and Co-Founder/Technical Director at Notional Labs.',
       avatarAlt: 'Vinh The Nguyen meditating calmly in front of a waterfall surrounded by greenery',
       links: [
         { label: 'GitHub', href: 'https://github.com/nghuyenthevinh2000', primary: true },
@@ -51,7 +51,7 @@ export const LOCALES = {
         title: 'Selected milestones',
         items: [
           {
-            index: '01 / GTM',
+            index: '01 / GO-TO-MARKET',
             metric: '$700,000+ & 1.6M views',
             detail: '$700,000+ in sales and fundraising, plus 1.6M views in 2 weeks through automated multi-channel research and content systems.',
           },
@@ -78,7 +78,7 @@ export const LOCALES = {
         roles: [
           {
             period: 'MAR 2026 — PRESENT',
-            role: 'Founder / Technical Consultant',
+            role: 'GTM Engineer - Security Consultant',
             company: 'Zen Labs',
             bullets: [
               'Delivered a $10K enterprise integration package for The Asia Foundation—a wind turbine Q&A chatbot aligned to client source materials within 2 months, with CI/CD security scans for prompt injection and supply chain attacks.',
@@ -715,11 +715,11 @@ export const LOCALES = {
           'Zen Labs, tuyên ngôn tiền bạc, tiền vào, tiền đi, tâm linh sức khỏe, tự động hóa doanh nghiệp, đầu tư',
       },
       about: {
-        title: 'Nguyễn Thế Vinh — Nhà sáng lập Zen Labs',
+        title: 'Nguyễn Thế Vinh — GTM Engineer - Security Consultant',
         description:
-          'Nhà sáng lập & tư vấn kỹ thuật tại Zen Labs. Cựu Senior Product Owner tại VMatrix (VBSN, Sao Khuê 2026), Co-Founder/CTO tại Nerd Labs và nhà sáng lập Cosmos Vietnam DAO.',
+          'GTM Engineer - Security Consultant tại Zen Labs. Cựu Senior Product Owner tại VMatrix (VBSN, Sao Khuê 2026), Co-Founder/CTO tại Nerd Labs và nhà sáng lập Cosmos Vietnam DAO.',
         keywords:
-          'Nguyễn Thế Vinh, Vinh The Nguyen, Zen Labs, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+          'Nguyễn Thế Vinh, Vinh The Nguyen, Zen Labs, GTM Engineer, Security Consultant, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
       },
     },
     navLabel: 'Các phần chính',
@@ -734,9 +734,9 @@ export const LOCALES = {
       investment: 'Đầu Tư',
     },
     about: {
-      eyebrow: 'NHÀ SÁNG LẬP · TƯ VẤN KỸ THUẬT · HÀ NỘI, VIỆT NAM',
+      eyebrow: 'GTM ENGINEER - SECURITY CONSULTANT · HÀ NỘI, VIỆT NAM',
       name: 'Nguyễn Thế Vinh',
-      bio: 'Nhà sáng lập Zen Labs, xây dựng hạm đội GTM Agent và hệ thống tiền bạc có ý nghĩa. Trước đây là Senior Product Owner của VBSN tại VMatrix, Co-Founder/CTO tại Nerd Labs, Blockchain Technical Lead của Terra Luna Classic và Co-Founder/Technical Director tại Notional Labs.',
+      bio: 'GTM Engineer - Security Consultant tại Zen Labs, xây dựng hạm đội GTM Agent và hệ thống tiền bạc có ý nghĩa. Trước đây là Senior Product Owner của VBSN tại VMatrix, Co-Founder/CTO tại Nerd Labs, Blockchain Technical Lead của Terra Luna Classic và Co-Founder/Technical Director tại Notional Labs.',
       avatarAlt: 'Nguyễn Thế Vinh ngồi thiền bình yên trước thác nước giữa rừng cây',
       links: [
         { label: 'GitHub', href: 'https://github.com/nghuyenthevinh2000', primary: true },
@@ -749,7 +749,7 @@ export const LOCALES = {
         title: 'Những cột mốc tiêu biểu',
         items: [
           {
-            index: '01 / GTM',
+            index: '01 / GO-TO-MARKET',
             metric: '$700,000+ & 1,6M lượt xem',
             detail: '$700,000+ doanh số và gọi vốn, cùng 1,6M lượt xem trong 2 tuần qua hệ thống nghiên cứu và tự động sản xuất nội dung đa kênh.',
           },
@@ -776,7 +776,7 @@ export const LOCALES = {
         roles: [
           {
             period: '03/2026 — HIỆN TẠI',
-            role: 'Nhà sáng lập / Tư vấn kỹ thuật',
+            role: 'GTM Engineer - Security Consultant',
             company: 'Zen Labs',
             bullets: [
               'Bàn giao gói tích hợp doanh nghiệp trị giá $10K cho The Asia Foundation — chatbot hỏi đáp tua-bin gió bám sát tài liệu gốc trong 2 tháng, tích hợp quét bảo mật CI/CD chống prompt injection và supply chain attack.',

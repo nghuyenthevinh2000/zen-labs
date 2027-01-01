@@ -288,7 +288,7 @@ async function main() {
     '## Core Pages',
     `- [GTM Arsenal](${getAbsoluteUrl('/', SITE_URL)}): High-tech B2C, B2B, and Customer Success systems forged for 24/7 Agent market competition (SEO/AEO, Multi-channel Marketing, Content Agent, Lead Generation with 1B+ business profiles, Auto-DM, Group Management). ([Markdown](${getAbsoluteUrl('/index.md', SITE_URL)}))`,
     `- [Money Manifesto](${getAbsoluteUrl('/manifesto/', SITE_URL)}): Overview of the money cycle and the Middle Way. ([Markdown](${getAbsoluteUrl('/manifesto/index.md', SITE_URL)}))`,
-    `- [About Me](${getAbsoluteUrl('/about/', SITE_URL)}): Vinh The Nguyen — Founder of Zen Labs, former VMatrix Senior Product Owner (VBSN, Sao Khue 2026), Nerd Labs CTO, Terra Luna Classic lead, and Cosmos Vietnam DAO founder. ([Markdown](${getAbsoluteUrl('/about/index.md', SITE_URL)}))`,
+    `- [About Me](${getAbsoluteUrl('/about/', SITE_URL)}): Vinh The Nguyen — GTM Engineer - Security Consultant at Zen Labs, former VMatrix Senior Product Owner (VBSN, Sao Khue 2026), Nerd Labs CTO, Terra Luna Classic lead, and Cosmos Vietnam DAO founder. ([Markdown](${getAbsoluteUrl('/about/index.md', SITE_URL)}))`,
     '',
   ].join('\n')
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8')

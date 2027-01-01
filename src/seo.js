@@ -158,7 +158,7 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
     const seo = t.seo?.about || {
       title: `Zen Labs — ${t.nav.about}`,
       description: t.about.bio,
-      keywords: 'Vinh The Nguyen, Zen Labs, Founder',
+      keywords: 'Vinh The Nguyen, Zen Labs, GTM Engineer, Security Consultant',
     }
     return {
       title: seo.title,
@@ -201,7 +201,7 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
             mainEntity: {
               '@type': 'Person',
               name: 'Vinh The Nguyen',
-              jobTitle: 'Founder / Technical Consultant',
+              jobTitle: 'GTM Engineer - Security Consultant',
               worksFor: { '@id': orgId },
               alumniOf: {
                 '@type': 'CollegeOrUniversity',
