@@ -95,6 +95,38 @@ function buildGtmMarkdown(t, siteUrl) {
   ].join('\n')
 }
 
+function buildAboutMarkdown(t, siteUrl) {
+  const { about } = t
+  const lines = [
+    `# ${about.name}`,
+    '',
+    `> ${about.bio}`,
+    '',
+    `## ${about.highlights.title}`,
+    ...about.highlights.items.map((item) => `- **${item.metric}**: ${item.detail}`),
+    '',
+    `## ${about.experience.title}`,
+  ]
+  for (const role of about.experience.roles) {
+    lines.push(
+      `### ${role.role} — ${role.company} (${role.period})`,
+      ...role.bullets.map((b) => `- ${b}`),
+      ''
+    )
+  }
+  lines.push(`## ${about.background.title}`)
+  for (const card of about.background.cards) {
+    lines.push(`### ${card.title}`, card.body, '')
+  }
+  lines.push(
+    '## Links',
+    ...about.links.map((l) => `- [${l.label}](${l.href})`),
+    `- [Zen Labs](${getAbsoluteUrl('/', siteUrl)})`,
+    ''
+  )
+  return lines.join('\n')
+}
+
 function buildManifestoMarkdown(t, siteUrl) {
   return [
     `# ${t.hero.title}`,
@@ -191,7 +223,9 @@ async function main() {
       ? buildGtmMarkdown(t, SITE_URL)
       : route.topicKey === 'manifesto'
         ? buildManifestoMarkdown(t, SITE_URL)
-        : buildTopicMarkdown(t.topics[route.topicKey])
+        : route.topicKey === 'about'
+          ? buildAboutMarkdown(t, SITE_URL)
+          : buildTopicMarkdown(t.topics[route.topicKey])
     fs.writeFileSync(path.join(outDir, 'index.md'), mdContent, 'utf-8')
   }
 
@@ -254,6 +288,7 @@ async function main() {
     '## Core Pages',
     `- [GTM Arsenal](${getAbsoluteUrl('/', SITE_URL)}): High-tech B2C, B2B, and Customer Success systems forged for 24/7 Agent market competition (SEO/AEO, Multi-channel Marketing, Content Agent, Lead Generation with 1B+ business profiles, Auto-DM, Group Management). ([Markdown](${getAbsoluteUrl('/index.md', SITE_URL)}))`,
     `- [Money Manifesto](${getAbsoluteUrl('/manifesto/', SITE_URL)}): Overview of the money cycle and the Middle Way. ([Markdown](${getAbsoluteUrl('/manifesto/index.md', SITE_URL)}))`,
+    `- [About Me](${getAbsoluteUrl('/about/', SITE_URL)}): The Vinh Nguyen — Founder of Zen Labs, former VMatrix Senior Product Owner (VBSN, Sao Khue 2026), Nerd Labs CTO, Terra Luna Classic lead, and Cosmos Vietnam DAO founder. ([Markdown](${getAbsoluteUrl('/about/index.md', SITE_URL)}))`,
     '',
   ].join('\n')
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8')
@@ -274,6 +309,7 @@ async function main() {
     '## Canonical Sources',
     `- GTM Arsenal: ${getAbsoluteUrl('/index.md', SITE_URL)}`,
     `- Money Manifesto: ${getAbsoluteUrl('/manifesto/index.md', SITE_URL)}`,
+    `- About Me (The Vinh Nguyen): ${getAbsoluteUrl('/about/index.md', SITE_URL)}`,
     `- Site summary: ${getAbsoluteUrl('/llms.txt', SITE_URL)}`,
     '',
     '## Voice & Attribution',
@@ -348,6 +384,16 @@ async function main() {
           'what is the Zen Labs money cycle',
           'how do Realizations, Money Inflow, and Money Outflow connect',
           'overview of Zen Labs philosophy',
+        ],
+      },
+      {
+        identifier: 'urn:air:zen-labs.link:about:doc',
+        displayName: 'About The Vinh Nguyen',
+        type: 'text/markdown',
+        url: getAbsoluteUrl('/about/index.md', SITE_URL),
+        representativeQueries: [
+          'who founded Zen Labs',
+          'The Vinh Nguyen experience and background',
         ],
       },
     ],

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { LOCALES } from './locales'
 import { getRouteMeta } from './seo'
+import AboutPage from './AboutPage'
 import GtmArsenalPage from './GtmArsenalPage'
 import { registerWebMcpTools } from './webmcp'
 
-const TOPIC_SLUGS = ['manifesto']
+const TOPIC_SLUGS = ['manifesto', 'about']
 
 function getBasePath() {
   const base = import.meta.env.BASE_URL || '/'
@@ -546,6 +547,18 @@ export default function App({ initialTopic, initialLang } = {}) {
               >
                 {t.nav.manifesto}
               </a>
+              <a
+                href={buildHref('/about/')}
+                className={activeTopic === 'about' ? 'is-active' : undefined}
+                aria-current={activeTopic === 'about' ? 'page' : undefined}
+                onClick={(e) => {
+                  if (!shouldHandleClientNav(e)) return
+                  e.preventDefault()
+                  navigateTo('about')
+                }}
+              >
+                {t.nav.about}
+              </a>
             </nav>
             <div className="lang-switch" role="group" aria-label={t.langLabel}>
               <button
@@ -574,6 +587,8 @@ export default function App({ initialTopic, initialLang } = {}) {
 
       {!activeTopic ? (
         <GtmArsenalPage t={t} onNavigate={navigateTo} />
+      ) : activeTopic === 'about' ? (
+        <AboutPage t={t} />
       ) : (
         <main id="top">
           <section className="hero" aria-label={t.hero.ariaLabel}>

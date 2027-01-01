@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 function shouldHandleClientNav(e) {
   return (
     e.button === 0 &&
@@ -17,6 +19,14 @@ function withBase(path) {
 
 export default function GtmArsenalPage({ t, onNavigate }) {
   const { gtm } = t
+  const [agentsRunning, setAgentsRunning] = useState(247)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setAgentsRunning(Math.floor(Math.random() * 991) + 10)
+    }, 1800)
+    return () => window.clearInterval(timer)
+  }, [])
 
   return (
     <main id="top" className="gtm-page">
@@ -129,8 +139,8 @@ export default function GtmArsenalPage({ t, onNavigate }) {
               </svg>
 
               <div className="cycle-center" aria-hidden="true">
-                <strong>{gtm.hero.panel.metric}</strong>
-                <span className="mono">{gtm.hero.panel.metricLabel}</span>
+                <strong>24/7</strong>
+                <span className="mono">{agentsRunning} Agent competing</span>
               </div>
 
               {gtm.cycle.steps.map((step, idx) => {

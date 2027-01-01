@@ -16,6 +16,13 @@ export const LOCALES = {
         keywords:
           'Zen Labs, money manifesto, money inflow, money outflow, spiritual health, business automation, investment',
       },
+      about: {
+        title: 'The Vinh Nguyen — Founder of Zen Labs',
+        description:
+          'Founder and technical consultant at Zen Labs. Former Senior Product Owner at VMatrix (VBSN, Sao Khue 2026), Co-Founder/CTO at Nerd Labs, and Cosmos Vietnam DAO founder.',
+        keywords:
+          'The Vinh Nguyen, Zen Labs, Founder, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+      },
     },
     navLabel: 'Primary sections',
     langLabel: 'Language',
@@ -23,9 +30,146 @@ export const LOCALES = {
     nav: {
       gtmArsenal: 'GTM Arsenal',
       manifesto: 'Money Manifesto',
+      about: 'About Me',
       spiritual: 'Spiritual',
       businessAutomation: 'Business Automation',
       investment: 'Investment',
+    },
+    about: {
+      eyebrow: 'FOUNDER · TECHNICAL CONSULTANT · HANOI, VIETNAM',
+      name: 'The Vinh Nguyen',
+      bio: 'Founder of Zen Labs, building GTM Agent fleets and meaningful money systems. Previously Senior Product Owner for Viet Nam Blockchain Service Network (VBSN) at VMatrix, Co-Founder/CTO at Nerd Labs, Blockchain Technical Lead for Terra Luna Classic, and Co-Founder/Technical Director at Notional Labs.',
+      avatarAlt: 'The Vinh Nguyen meditating calmly in front of a waterfall surrounded by greenery',
+      links: [
+        { label: 'GitHub', href: 'https://github.com/nghuyenthevinh2000', primary: true },
+        { label: 'X / Twitter', href: 'https://x.com/TheVinhNguyen4' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vinh-nguyen-047b97183/' },
+        { label: 'Email', href: 'mailto:nghuyenthevinh@gmail.com' },
+      ],
+      highlights: {
+        label: 'TRACK RECORD',
+        title: 'Selected milestones',
+        items: [
+          {
+            index: '01 / GTM',
+            metric: '$700,000+ & 1.6M views',
+            detail: '$700,000+ in sales and fundraising, plus 1.6M views in 2 weeks through automated multi-channel research and content systems.',
+          },
+          {
+            index: '02 / PRODUCTS',
+            metric: '100,000+ users',
+            detail: 'Led 10 engineers at Nerd Labs to ship 4 blockchain products across Solana, Berachain, and X.',
+          },
+          {
+            index: '03 / RECOGNITION',
+            metric: 'Sao Khue Award 2026',
+            detail: 'Delivered VBSN across 6 chains at VMatrix with Certik, OakSecurity, and CyStack audits.',
+          },
+          {
+            index: '04 / SECURITY',
+            metric: '$1B+ secured',
+            detail: 'Secured Terra Classic (LUNC), a $1B+ market cap chain, with CI/CD static analysis, exploit testing, and partition simulations.',
+          },
+        ],
+      },
+      experience: {
+        label: 'WORK EXPERIENCE',
+        title: 'From protocol core to GTM Agent fleets',
+        roles: [
+          {
+            period: 'MAR 2026 — PRESENT',
+            role: 'Founder / Technical Consultant',
+            company: 'Zen Labs',
+            bullets: [
+              'Delivered a $10K enterprise integration package for The Asia Foundation—a wind turbine Q&A chatbot aligned to client source materials within 2 months, with CI/CD security scans for prompt injection and supply chain attacks.',
+              'Consulted and prepared 7 blockchain startups for pitching at Da Nang Venture and Angel Summit (Lisk Foundation × Da Nang city).',
+              'Built a multi-channel viral engine achieving 1.6M views in 2 weeks by automating viral research and content creation.',
+            ],
+          },
+          {
+            period: 'MAR 2025 — MAR 2026',
+            role: 'Senior Product Owner',
+            company: 'VMatrix (Former 1Matrix)',
+            bullets: [
+              'Delivered Viet Nam Blockchain Service Network (VBSN) across 6 chains (enterprise Ethereum, Cosmos, Quorum, FISCO-BCOS, Hyperledger Fabric, Sonic) and a Cosmos–EVM bridge, passing Certik, OakSecurity, and CyStack audits. Awarded Sao Khue 2026 (Blockchain).',
+              'Led end-to-end vendor security audits and direct sign-off covering $1M in contracts (10,000 TPS scalability, uptime SLAs, CI/CD gates with Trail of Bits static analysis).',
+              'Published “Two-tier CBDC design for Viet Nam: implication for financial stability” in Viet Nam Journal of Finance and Accounting Research (No. 313, 2026).',
+            ],
+            links: [
+              { label: 'vmatrix.vn', href: 'https://vmatrix.vn/' },
+            ],
+          },
+          {
+            period: 'MAR 2024 — MAR 2025',
+            role: 'Co-Founder / Chief Technology Officer',
+            company: 'Nerd Labs',
+            bullets: [
+              'Managed 10 engineers to ship 4 blockchain products serving 100,000+ users: trading data insights, X trading terminal extension, Solana restaking yield loop, and Berachain automated yield vaults.',
+              'Enforced company-wide access control policies across wallets, multi-sigs, API keys, and cloud resources with CI/CD security checks.',
+              'Researched Bitcoin Script, Taproot, Schnorr, post-quantum cryptography, FROST multi-sigs, and MPC; built a trustless pBFT Bitcoin vault PoC using weighted FROST.',
+            ],
+            links: [
+              { label: 'bitcoin-playground', href: 'https://github.com/nghuyenthevinh2000/bitcoin-playground' },
+              { label: '@onchaindatanerd', href: 'https://x.com/onchaindatanerd' },
+            ],
+          },
+          {
+            period: 'JAN 2023 — MAR 2024',
+            role: 'Blockchain Technical Lead',
+            company: 'Terra Luna Classic (LUNC)',
+            bullets: [
+              'Managed 4 core blockchain engineers delivering upgrades, CosmWasm SDKs, and infrastructure tooling; secured $500K in community pool funding for a $1B market cap chain.',
+              'Migrated 8 GB+ of obsolete contract storage (largest in Cosmos) and shipped LUNC supply reduction and burn logic.',
+              'Built CI/CD pipelines for withdrawal exploit analysis, IBC mint/burn testing, 10-node network partition simulations, Snyk, and CodeQL.',
+            ],
+            links: [
+              { label: 'classic-terra/core', href: 'https://github.com/classic-terra/core' },
+            ],
+          },
+          {
+            period: '2022 — 2024',
+            role: 'Founder',
+            company: 'Cosmos Vietnam DAO',
+            bullets: [
+              'Built Viet Nam’s largest Cosmos SDK core protocol engineer community: 3,000 engineers and 10+ blockchain enterprises.',
+              'Trained 20+ core protocol engineers now working at top blockchain companies in Viet Nam and globally.',
+              'Hosted ~20 technical meetups and workshops, plus 1 hackathon in collaboration with Solana.',
+            ],
+            links: [
+              { label: 'Cosmos Vietnam DAO', href: 'https://www.facebook.com/groups/httpswww.cosmosvn.xyz' },
+            ],
+          },
+          {
+            period: 'NOV 2021 — JAN 2023',
+            role: 'Co-Founder / Technical Director',
+            company: 'Notional Labs',
+            bullets: [
+              'Partnered with the Interchain Foundation to maintain core Cosmos modules: Cosmos SDK, IBC bridge, CosmWasm VM, and Tendermint.',
+              'Advised 10+ Cosmos infrastructure clients, securing $200K+ in security retainers and validator/relayer deals.',
+              'Recruited, trained, and managed 20 core protocol engineers.',
+            ],
+            links: [
+              { label: 'notional-labs', href: 'https://github.com/notional-labs' },
+            ],
+          },
+        ],
+      },
+      background: {
+        label: 'COMMUNITY & EDUCATION',
+        title: 'Roots and purpose',
+        cards: [
+          {
+            index: '2022 — 2024 / COMMUNITY',
+            title: 'Cosmos Vietnam DAO — Founder',
+            body: 'Built Viet Nam’s largest Cosmos SDK core protocol engineer community: 3,000 engineers, 10+ enterprises, 20+ trained core engineers working globally, ~20 technical meetups/workshops, and 1 hackathon with Solana.',
+          },
+          {
+            index: '2018 — 2022 / EDUCATION & MISSION',
+            title: 'Hanoi University of Science and Technology',
+            body: 'Bachelor of Information Technology. Committed to creating life meaning for those who lost it through three pillars of meaningful money: Business Automation, Investment, and Spiritual clarity.',
+          },
+        ],
+      },
     },
     gtm: {
       hero: {
@@ -570,6 +714,13 @@ export const LOCALES = {
         keywords:
           'Zen Labs, tuyên ngôn tiền bạc, tiền vào, tiền đi, tâm linh sức khỏe, tự động hóa doanh nghiệp, đầu tư',
       },
+      about: {
+        title: 'Nguyễn Thế Vinh — Nhà sáng lập Zen Labs',
+        description:
+          'Nhà sáng lập & tư vấn kỹ thuật tại Zen Labs. Cựu Senior Product Owner tại VMatrix (VBSN, Sao Khuê 2026), Co-Founder/CTO tại Nerd Labs và nhà sáng lập Cosmos Vietnam DAO.',
+        keywords:
+          'Nguyễn Thế Vinh, The Vinh Nguyen, Zen Labs, VMatrix, VBSN, Nerd Labs, Terra Luna Classic, Notional Labs, Cosmos Vietnam DAO',
+      },
     },
     navLabel: 'Các phần chính',
     langLabel: 'Ngôn ngữ',
@@ -577,9 +728,146 @@ export const LOCALES = {
     nav: {
       gtmArsenal: 'Kho Vũ Khí GTM',
       manifesto: 'Tuyên Ngôn Tiền Bạc',
+      about: 'Giới Thiệu',
       spiritual: 'Tâm Linh',
       businessAutomation: 'Tự Động Hóa Doanh Nghiệp',
       investment: 'Đầu Tư',
+    },
+    about: {
+      eyebrow: 'NHÀ SÁNG LẬP · TƯ VẤN KỸ THUẬT · HÀ NỘI, VIỆT NAM',
+      name: 'Nguyễn Thế Vinh',
+      bio: 'Nhà sáng lập Zen Labs, xây dựng hạm đội GTM Agent và hệ thống tiền bạc có ý nghĩa. Trước đây là Senior Product Owner của VBSN tại VMatrix, Co-Founder/CTO tại Nerd Labs, Blockchain Technical Lead của Terra Luna Classic và Co-Founder/Technical Director tại Notional Labs.',
+      avatarAlt: 'Nguyễn Thế Vinh ngồi thiền bình yên trước thác nước giữa rừng cây',
+      links: [
+        { label: 'GitHub', href: 'https://github.com/nghuyenthevinh2000', primary: true },
+        { label: 'X / Twitter', href: 'https://x.com/TheVinhNguyen4' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vinh-nguyen-047b97183/' },
+        { label: 'Email', href: 'mailto:nghuyenthevinh@gmail.com' },
+      ],
+      highlights: {
+        label: 'DẤU ẤN',
+        title: 'Những cột mốc tiêu biểu',
+        items: [
+          {
+            index: '01 / GTM',
+            metric: '$700,000+ & 1,6M lượt xem',
+            detail: '$700,000+ doanh số và gọi vốn, cùng 1,6M lượt xem trong 2 tuần qua hệ thống nghiên cứu và tự động sản xuất nội dung đa kênh.',
+          },
+          {
+            index: '02 / SẢN PHẨM',
+            metric: '100.000+ người dùng',
+            detail: 'Dẫn dắt 10 kỹ sư tại Nerd Labs triển khai 4 sản phẩm blockchain trên Solana, Berachain và X.',
+          },
+          {
+            index: '03 / GIẢI THƯỞNG',
+            metric: 'Sao Khuê 2026',
+            detail: 'Triển khai VBSN trên 6 chuỗi tại VMatrix, vượt qua audit từ Certik, OakSecurity và CyStack.',
+          },
+          {
+            index: '04 / BẢO MẬT',
+            metric: '$1B+ được bảo vệ',
+            detail: 'Bảo vệ an ninh cho Terra Classic (LUNC), blockchain vốn hóa trên $1B với CI/CD phân tích tĩnh, kiểm thử lỗ hổng và mô phỏng phân mảnh mạng.',
+          },
+        ],
+      },
+      experience: {
+        label: 'KINH NGHIỆM LÀM VIỆC',
+        title: 'Từ lõi giao thức đến hạm đội GTM Agent',
+        roles: [
+          {
+            period: '03/2026 — HIỆN TẠI',
+            role: 'Nhà sáng lập / Tư vấn kỹ thuật',
+            company: 'Zen Labs',
+            bullets: [
+              'Bàn giao gói tích hợp doanh nghiệp trị giá $10K cho The Asia Foundation — chatbot hỏi đáp tua-bin gió bám sát tài liệu gốc trong 2 tháng, tích hợp quét bảo mật CI/CD chống prompt injection và supply chain attack.',
+              'Tư vấn và chuẩn bị gọi vốn cho 7 startup blockchain tại Da Nang Venture and Angel Summit (Lisk Foundation × Đà Nẵng).',
+              'Xây dựng hệ thống lan truyền đa kênh đạt 1,6M lượt xem trong 2 tuần bằng cách tự động hóa nghiên cứu và sáng tạo nội dung.',
+            ],
+          },
+          {
+            period: '03/2025 — 03/2026',
+            role: 'Senior Product Owner',
+            company: 'VMatrix (tiền thân 1Matrix)',
+            bullets: [
+              'Triển khai Viet Nam Blockchain Service Network (VBSN) cho 6 chuỗi (Ethereum doanh nghiệp, Cosmos, Quorum, FISCO-BCOS, Hyperledger Fabric, Sonic) và cầu nối Cosmos–EVM, đạt chứng nhận audit từ Certik, OakSecurity, CyStack và Giải Sao Khuê 2026.',
+              'Chịu trách nhiệm audit bảo mật nhà cung cấp và ký nghiệm thu hợp đồng trị giá $1M (10.000 TPS, SLA uptime, CI/CD với Trail of Bits).',
+              'Công bố bài nghiên cứu “Two-tier CBDC design for Viet Nam: implication for financial stability” trên Tạp chí Nghiên cứu Tài chính & Kế toán Việt Nam (số 313, 2026).',
+            ],
+            links: [
+              { label: 'vmatrix.vn', href: 'https://vmatrix.vn/' },
+            ],
+          },
+          {
+            period: '03/2024 — 03/2025',
+            role: 'Co-Founder / CTO',
+            company: 'Nerd Labs',
+            bullets: [
+              'Quản lý 10 kỹ sư xây dựng 4 sản phẩm blockchain phục vụ 100.000+ người dùng: phân tích dữ liệu giao dịch, tiện ích giao dịch trên X, restaking trên Solana và vault sinh lời tự động trên Berachain.',
+              'Áp dụng chính sách kiểm soát truy cập toàn công ty cho ví, ví đa chữ ký, API key và hạ tầng cloud cùng CI/CD bảo mật.',
+              'Nghiên cứu Bitcoin Script, Taproot, Schnorr, mật mã hậu lượng tử, FROST multi-sig và MPC; xây dựng PoC pBFT vault không cần tin cậy trên Bitcoin.',
+            ],
+            links: [
+              { label: 'bitcoin-playground', href: 'https://github.com/nghuyenthevinh2000/bitcoin-playground' },
+              { label: '@onchaindatanerd', href: 'https://x.com/onchaindatanerd' },
+            ],
+          },
+          {
+            period: '01/2023 — 03/2024',
+            role: 'Blockchain Technical Lead',
+            company: 'Terra Luna Classic (LUNC)',
+            bullets: [
+              'Quản lý 4 kỹ sư lõi phát triển nâng cấp chuỗi, SDK CosmWasm và công cụ hạ tầng; huy động $500K từ quỹ cộng đồng cho chuỗi vốn hóa $1B.',
+              'Di chuyển hơn 8 GB dữ liệu hợp đồng cũ (lớn nhất hệ sinh thái Cosmos) và triển khai cơ chế giảm cung/đốt LUNC.',
+              'Xây dựng pipeline CI/CD phân tích lỗ hổng rút tiền, kiểm thử mint/burn IBC, mô phỏng phân mảnh mạng 10 node, Snyk và CodeQL.',
+            ],
+            links: [
+              { label: 'classic-terra/core', href: 'https://github.com/classic-terra/core' },
+            ],
+          },
+          {
+            period: '2022 — 2024',
+            role: 'Nhà sáng lập',
+            company: 'Cosmos Vietnam DAO',
+            bullets: [
+              'Xây dựng cộng đồng kỹ sư lõi Cosmos SDK lớn nhất Việt Nam: 3.000 kỹ sư và 10+ doanh nghiệp blockchain.',
+              'Đào tạo 20+ kỹ sư giao thức lõi đang làm việc tại các công ty blockchain hàng đầu Việt Nam và toàn cầu.',
+              'Tổ chức ~20 meetup/workshop kỹ thuật và 1 hackathon hợp tác cùng Solana.',
+            ],
+            links: [
+              { label: 'Cosmos Vietnam DAO', href: 'https://www.facebook.com/groups/httpswww.cosmosvn.xyz' },
+            ],
+          },
+          {
+            period: '11/2021 — 01/2023',
+            role: 'Co-Founder / Technical Director',
+            company: 'Notional Labs',
+            bullets: [
+              'Phối hợp với Interchain Foundation bảo trì các module lõi Cosmos: Cosmos SDK, IBC bridge, CosmWasm VM và Tendermint.',
+              'Tư vấn cho hơn 10 khách hàng hạ tầng Cosmos, đạt $200K+ hợp đồng bảo mật và vận hành validator/relayer.',
+              'Tuyển dụng, đào tạo và quản lý 20 kỹ sư giao thức lõi.',
+            ],
+            links: [
+              { label: 'notional-labs', href: 'https://github.com/notional-labs' },
+            ],
+          },
+        ],
+      },
+      background: {
+        label: 'CỘNG ĐỒNG & HỌC VẤN',
+        title: 'Nền tảng và sứ mệnh',
+        cards: [
+          {
+            index: '2022 — 2024 / CỘNG ĐỒNG',
+            title: 'Cosmos Vietnam DAO — Nhà sáng lập',
+            body: 'Xây dựng cộng đồng kỹ sư Cosmos SDK lớn nhất Việt Nam: 3.000 kỹ sư, 10+ doanh nghiệp, đào tạo 20+ kỹ sư lõi làm việc toàn cầu, ~20 meetup/workshop và 1 hackathon hợp tác cùng Solana.',
+          },
+          {
+            index: '2018 — 2022 / HỌC VẤN & SỨ MỆNH',
+            title: 'Đại học Bách khoa Hà Nội',
+            body: 'Cử nhân Công nghệ Thông tin. Hướng đến tạo dựng ý nghĩa sống thông qua ba trụ cột tiền bạc có ý nghĩa: Tự Động Hóa Doanh Nghiệp, Đầu Tư và Tâm Linh.',
+          },
+        ],
+      },
     },
     gtm: {
       hero: {

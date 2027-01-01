@@ -21,6 +21,7 @@ export const SITE_URL = resolveSiteUrl()
 export const ROUTES = [
   { key: 'home', path: '/', topicKey: null },
   { key: 'manifesto', path: '/manifesto/', topicKey: 'manifesto' },
+  { key: 'about', path: '/about/', topicKey: 'about' },
 ]
 
 export function getRoutePath(topicKey) {
@@ -147,6 +148,72 @@ export function getRouteMeta(topicKey, lang = 'en', siteUrl = SITE_URL) {
             description: seo.description,
             inLanguage: safeLang,
             isPartOf: { '@id': websiteId },
+          },
+        ],
+      },
+    }
+  }
+
+  if (topicKey === 'about') {
+    const seo = t.seo?.about || {
+      title: `Zen Labs — ${t.nav.about}`,
+      description: t.about.bio,
+      keywords: 'The Vinh Nguyen, Zen Labs, Founder',
+    }
+    return {
+      title: seo.title,
+      description: seo.description,
+      keywords: seo.keywords,
+      canonicalPath: path,
+      canonicalUrl,
+      ogType: 'profile',
+      lang: safeLang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          organizationSchema,
+          websiteSchema,
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: t.nav.gtmArsenal,
+                item: homeUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: t.nav.about,
+                item: canonicalUrl,
+              },
+            ],
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': `${canonicalUrl}#profile`,
+            url: canonicalUrl,
+            name: seo.title,
+            description: seo.description,
+            inLanguage: safeLang,
+            isPartOf: { '@id': websiteId },
+            mainEntity: {
+              '@type': 'Person',
+              name: 'The Vinh Nguyen',
+              jobTitle: 'Founder / Technical Consultant',
+              worksFor: { '@id': orgId },
+              alumniOf: {
+                '@type': 'CollegeOrUniversity',
+                name: 'Hanoi University of Science and Technology',
+              },
+              image: getAbsoluteUrl('/about-avatar.jpg', siteUrl),
+              sameAs: [
+                'https://github.com/nghuyenthevinh2000',
+                'https://x.com/TheVinhNguyen4',
+                'https://www.linkedin.com/in/vinh-nguyen-047b97183/',
+              ],
+            },
           },
         ],
       },

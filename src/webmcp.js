@@ -1,4 +1,4 @@
-const VALID_TOPICS = ['gtm-arsenal', 'manifesto']
+const VALID_TOPICS = ['gtm-arsenal', 'manifesto', 'about']
 
 export function registerWebMcpTools({ navigateTo, setLang }) {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -19,7 +19,7 @@ export function registerWebMcpTools({ navigateTo, setLang }) {
       name: 'navigate_topic',
       title: 'Navigate to a Zen Labs page',
       description:
-        'Open a Zen Labs section: gtm-arsenal or manifesto.',
+        'Open a Zen Labs section: gtm-arsenal, manifesto, or about.',
       inputSchema: {
         type: 'object',
         properties: {
